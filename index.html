@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TITAN ARMY P275MS PLUS+ — Справочное руководство по использованию OSD меню монитора</title>
-  <meta name="description" content="Подробное русскоязычное руководство пользователя и справочник по экранному меню настроек (OSD) игрового монитора TITAN ARMY P275MS PLUS+ (27 дюймов, WQHD 2560×1440, 320Гц, QD-Mini LED, 1152 зоны).">
+  <meta name="description" content="Подробное русскоязычное руководство пользователя и справочник по экранному меню настроек (OSD) игрового монитора TITAN ARMY P275MS PLUS+ (27 дюймов, WQHD 2560×1440, 320Гц, QD-Mini LED, 1152 зоны)">
   <meta name="keywords" content="TITAN ARMY P275MS PLUS+, руководство, мануал, OSD меню, настройка монитора, Mini LED, 320Гц, TITAN Widget">
   <meta name="author" content="antiifreeze">
   <meta name="theme-color" content="#008A38">
@@ -68,7 +68,12 @@
     }
 
     [id] {
-      scroll-margin-top: 6.5rem;
+      scroll-margin-top: 9.5rem;
+    }
+    @media (min-width: 768px) {
+      [id] {
+        scroll-margin-top: 6.5rem;
+      }
     }
 
     /* Управление видимостью английских наименований меню */
@@ -103,6 +108,11 @@
       color: #34d399;
     }
 
+    /* Единое выравнивание по верхнему краю для всех ячеек таблиц */
+    .responsive-table td {
+      vertical-align: top;
+    }
+
     /* Адаптация таблиц под мобильные экраны */
     @media (max-width: 640px) {
       .responsive-table,
@@ -125,10 +135,7 @@
         margin-bottom: 0;
       }
       .responsive-table td {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
+        display: block;
         padding: 0.45rem 0 !important;
         border: none !important;
         text-align: left !important;
@@ -140,6 +147,8 @@
       }
       .responsive-table td::before {
         content: attr(data-label);
+        display: block;
+        margin-bottom: 0.25rem;
         font-size: 0.6875rem;
         line-height: 1.2;
         font-weight: 600;
@@ -168,6 +177,11 @@
     body.reading-preview .osd-section-toggle {
       cursor: default !important;
       pointer-events: none;
+    }
+
+    /* Скругление бейджей значений: аккуратный прямоугольник как у Примечаний вместо первоначального овала при переносе строк */
+    .osd-val-badge {
+      border-radius: 0.6rem !important;
     }
 
     /* Сброс зелёного выделения бейджей значений в нейтральный профиль при чтении */
@@ -704,11 +718,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 1.1: AI Игровой прицел -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 AI Игровой прицел<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> AI Game Crosshair</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл (по умолчанию: Выкл)
               </span>
             </div>
@@ -730,11 +744,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 1.2: Ночной режим -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Ночной режим<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Night Vision Mode</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Уровень 1~2 / Авто уровень 1~2
               </span>
             </div>
@@ -756,11 +770,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 1.3: Режим лупы -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим лупы<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Magnifier Mode</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -798,11 +812,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 1.4: Визуальный режим Орлиный глаз -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Визуальный режим Орлиный глаз<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Hawk-eye Vision</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -914,7 +928,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.1: Стандартный -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Стандартный<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Standard Mode</span>
               </h3>
@@ -926,7 +940,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.2: Реж. DyDs/ULL FPS -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Реж. DyDs/ULL FPS<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> DyDs/ULL FPS Mode</span>
               </h3>
@@ -938,7 +952,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.3: Реж. DyDs/LD -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Реж. DyDs/LD<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> DyDs/LD Mode</span>
               </h3>
@@ -950,7 +964,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.4: Режим RTS/RPG -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим RTS/RPG<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> RTS/RPG Mode</span>
               </h3>
@@ -962,7 +976,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.5: Режим FPS -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим FPS<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> FPS Mode</span>
               </h3>
@@ -974,7 +988,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.6: Режим MOBA -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим MOBA<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> MOBA Mode</span>
               </h3>
@@ -986,7 +1000,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.7: Режим видео -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим видео<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Movie Mode</span>
               </h3>
@@ -998,7 +1012,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.8: Режим чтения -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим чтения<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Reading Mode</span>
               </h3>
@@ -1010,7 +1024,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.9: Ночной режим -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Ночной режим<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Night Mode</span>
               </h3>
@@ -1022,7 +1036,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.10: Реж. защ. глаз -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Реж. защ. глаз<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Eye Care Mode</span>
               </h3>
@@ -1034,7 +1048,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.11: Режим Mac View -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим Mac View<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Mac View Mode</span>
               </h3>
@@ -1046,7 +1060,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.12: Режим E-Book -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим E-Book<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> E-Book Mode</span>
               </h3>
@@ -1058,7 +1072,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.13: Режим sRGB -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим sRGB<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> sRGB Mode</span>
               </h3>
@@ -1070,7 +1084,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.14: Режим AdobeRGB -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим AdobeRGB<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> AdobeRGB Mode</span>
               </h3>
@@ -1082,7 +1096,7 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 2.15: Режим DCI-P3 -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим DCI-P3<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> DCI-P3 Mode</span>
               </h3>
@@ -1147,11 +1161,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.1: Яркость -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Яркость<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Brightness</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 0~100 (по умолчанию: 90)
               </span>
             </div>
@@ -1172,11 +1186,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.2: Режим яркости -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим яркости<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Brightness Mode</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Стандартный / Выделение
               </span>
             </div>
@@ -1197,11 +1211,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.3: Контраст -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Контраст<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Contrast</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 0~100 (по умолчанию: 50)
               </span>
             </div>
@@ -1222,11 +1236,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.4: DCR (Dynamic Contrast Ratio) -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 DCR <em class="font-normal text-slate-500 dark:text-slate-400">(Dynamic Contrast Ratio)</em>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -1253,11 +1267,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.5: Датчик освещ. -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Датчик освещ.<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Light Sensor</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -1284,11 +1298,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.6: Low Blue Light (Фильтр синего света) -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Low Blue Light <em class="font-normal text-slate-500 dark:text-slate-400">(Фильтр синего света)</em>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 0~100 (по умолчанию: 0)
               </span>
             </div>
@@ -1309,11 +1323,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.7: Резкость -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Резкость<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Sharpness</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 0~5 (по умолчанию: 0)
               </span>
             </div>
@@ -1334,11 +1348,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.8: Гамма -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Гамма<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Gamma</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 1.8 / 2.0 / 2.2 / 2.4 / 2.6 / S-кривая
               </span>
             </div>
@@ -1359,11 +1373,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.9: Формат изобр. -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Формат изобр.<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Aspect Ratio</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Широкоэкранный / 4:3 / 1:1 / 21:9 / Авто (по умолчанию: Широкоэкранный — 16:9)
               </span>
             </div>
@@ -1384,11 +1398,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.10: Цвет. темп. -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Цвет. темп.<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Color Temperature</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Тёплый / Естественный / Холодный / Пользовательский 1~3
               </span>
             </div>
@@ -1416,11 +1430,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.11: Оттенок -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Оттенок<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Hue</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 R / G / B / C / M / Y — 0~100 (по умолчанию: 50)
               </span>
             </div>
@@ -1441,11 +1455,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.12: Насыщенность -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Насыщенность<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Saturation</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 R / G / B / C / M / Y — 0~100 (по умолчанию: 50)
               </span>
             </div>
@@ -1466,11 +1480,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.13: Напоминание о защите зрения -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Напоминание о защите зрения<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Eyeshield Remind</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / 30 мин ~ 4 часа (шаг: 30 мин)
               </span>
             </div>
@@ -1491,11 +1505,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 3.14: Сброс настроек -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Сброс настроек<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Reset Picture Settings</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -1552,18 +1566,18 @@
       <div id="section-4-body" class="osd-section-body px-5 sm:px-6 pb-5 sm:pb-6 pt-3.5 border-t border-slate-200/80 dark:border-carbon-800 space-y-4">
         
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          Основной раздел игровых и аппаратных технологий матрицы: управление эмуляцией диагонали, расширенным динамическим диапазоном (HDR), адаптивной синхронизацией, вставкой чёрного кадра (DyDs TECH), локальным затемнением Mini LED, разгоном частоты до 345&nbsp;Гц и игровыми ассистентами.
+          Основной раздел игровых и аппаратных технологий матрицы: управление эмуляцией диагонали, расширенным динамическим диапазоном (HDR), адаптивной синхронизацией, вставкой чёрного кадра (DyDs TECH), локальным затемнением Mini LED, разгоном частоты до 345Гц и игровыми ассистентами.
         </p>
 
         <div class="space-y-3.5">
 
           <!-- УРОВЕНЬ 2 — Пункт 4.1: Киберспортивный режим -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Киберспортивный режим<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> All Game Mode</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Широкий (обычный) / 25&quot; / 1920x1080 / Режим sPX / FPS / Положение окна
               </span>
             </div>
@@ -1591,11 +1605,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 4.2: HDR -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 HDR
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / HDR Авто / HDR Игра / HDR Кино
               </span>
             </div>
@@ -1622,11 +1636,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 4.3: Adaptive-Sync -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Adaptive-Sync
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -1647,11 +1661,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 4.4: DyDs TECH -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 DyDs TECH
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Низкий / Средний / Высокий / Сверхнизкая задержка
               </span>
             </div>
@@ -1679,11 +1693,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 4.5: Локал. затемн. -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Локал. затемн.<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Local Dimming</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Низкий / Средний / Средний-плавный / Высокий / Сильный-плавный
               </span>
             </div>
@@ -1704,11 +1718,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 4.6: Улучш. изображения -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Улучш. изображения<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Image Enhancement</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Подраздел (10 параметров)
               </span>
             </div>
@@ -1744,7 +1758,7 @@
                 <strong class="text-slate-800 dark:text-slate-200">Сверхбыстрый игровой режим</strong><span class="en-term font-normal italic"> (Ultra-Fast Game Mode)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): минимизирует задержку обработки входного сигнала. В данной модели монитора этот режим находится в постоянно включённом состоянии.
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Оверклокинг</strong><span class="en-term font-normal italic"> (Overclock)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): повышает максимальную частоту обновления монитора со штатных 320&nbsp;Гц до 345&nbsp;Гц.
+                <strong class="text-slate-800 dark:text-slate-200">Оверклокинг</strong><span class="en-term font-normal italic"> (Overclock)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): повышает максимальную частоту обновления монитора со штатных 320Гц до 345Гц.
               </li>
               <li>
                 <strong class="text-slate-800 dark:text-slate-200">Сброс улучшения изображения</strong><span class="en-term font-normal italic"> (Reset Image Enhancement)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): сбрасывает все параметры данного подраздела к заводским значениям по умолчанию.
@@ -1754,11 +1768,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 4.7: Игровые функции -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Игровые функции<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Game Assistant</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Подраздел (8 инструментов)
               </span>
             </div>
@@ -1867,11 +1881,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 5.1: Подсветка -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Подсветка<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Game Illumination</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл (по умолчанию: Вкл)
               </span>
             </div>
@@ -1883,11 +1897,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 5.2: Световая полоса -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Световая полоса<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Led Bar</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 4 параметра настройки
               </span>
             </div>
@@ -1915,11 +1929,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 5.3: Сброс подсветки -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Сброс подсветки<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Reset Game Illumination</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -1974,11 +1988,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 6.1: Громкость -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Громкость<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Volume</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 0~100 (по умолчанию: 50)
               </span>
             </div>
@@ -1990,11 +2004,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 6.2: Без звука -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Без звука<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Audio Mute</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -2006,11 +2020,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 6.3: Сбросить настройки звука -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Сбросить настройки звука<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Reset Audio Settings</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -2075,11 +2089,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 7.1: Режим PIP/PBP -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Режим PIP/PBP<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> PIP/PBP Mode</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Режим PIP / PBP 2Win 1:1
               </span>
             </div>
@@ -2096,11 +2110,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 7.2: Источник дополнительного окна -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Источник дополнительного окна<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> SubWin Input Source</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 DP / HDMI1 / HDMI2
               </span>
             </div>
@@ -2112,11 +2126,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 7.3: Источник звука -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Источник звука<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Audio Source</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Авто / DP / HDMI1 / HDMI2
               </span>
             </div>
@@ -2128,11 +2142,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 7.4: Положение окна PIP -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Положение окна PIP<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> PIP Position</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Правый верхний / Левый верхний / Правый нижний / Левый нижний угол
               </span>
             </div>
@@ -2144,11 +2158,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 7.5: Размер окна PIP -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Размер окна PIP<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> PIP Size</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Малый / Средний / Большой
               </span>
             </div>
@@ -2160,11 +2174,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 7.6: Смена окон местами -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Смена окон местами<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Window Swap</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -2176,11 +2190,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 7.7: Сброс PIP/PBP -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Сброс PIP/PBP<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Reset PIP/PBP</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -2235,11 +2249,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 8.1: Входной сигнал -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Входной сигнал<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Input Signal</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Авто / DP / HDMI1 / HDMI2 (по умолчанию: Авто)
               </span>
             </div>
@@ -2251,11 +2265,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 8.2: Быстрая загрузка -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Быстрая загрузка<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Quick Start</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -2267,11 +2281,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 8.3: DSC (Display Stream Compression) -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 DSC <em class="font-normal text-slate-500 dark:text-slate-400">(Display Stream Compression)</em>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -2283,11 +2297,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 8.4: DDC/CI (Display Data Channel / Command Interface) -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 DDC/CI <em class="font-normal text-slate-500 dark:text-slate-400">(Display Data Channel / Command Interface)</em>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -2299,11 +2313,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 8.5: Диапазон вывода -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Диапазон вывода<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Output Range</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Авто / RGB Полный (0~255) / RGB Ограниченный (16~235) (по умолчанию: Авто)
               </span>
             </div>
@@ -2324,11 +2338,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 8.6: Сброс Настр. I/O -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Сброс Настр. I/O<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Reset I/O Settings</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -2383,11 +2397,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.1: Язык -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Язык<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Language</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Русский / Английский / Китайский и др.
               </span>
             </div>
@@ -2399,11 +2413,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.2: Вр. блок. OSD -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Вр. блок. OSD<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> OSD Time Out</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 5~60 секунд (по умолчанию: 10 сек)
               </span>
             </div>
@@ -2415,11 +2429,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.3: Гор. поз. OSD -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Гор. поз. OSD<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> OSD H-Position</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 0~100 (по умолчанию: 50)
               </span>
             </div>
@@ -2431,11 +2445,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.4: Верт. поз. OSD -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Верт. поз. OSD<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> OSD V-Position</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 0~100 (по умолчанию: 50)
               </span>
             </div>
@@ -2447,11 +2461,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.5: Прозрачн. OSD -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Прозрачн. OSD<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> OSD Transparency</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 0~5 (по умолчанию: 0)
               </span>
             </div>
@@ -2463,11 +2477,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.6: Настр. кл. 1 -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Настр. кл. 1<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Hotkey1 Setting</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Любой поддерживаемый пункт меню OSD
               </span>
             </div>
@@ -2479,11 +2493,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.7: Настр. кл. 2 -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Настр. кл. 2<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Hotkey2 Setting</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Любой поддерживаемый пункт меню OSD
               </span>
             </div>
@@ -2495,11 +2509,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.8: Настр. кл. 3 -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Настр. кл. 3<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Hotkey3 Setting</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Неактивен
               </span>
             </div>
@@ -2520,11 +2534,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.9: Навигация -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Навигация<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Navigation</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -2536,11 +2550,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.10: Блокировка меню -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Блокировка меню<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> OSD Lock</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Выкл / Вкл
               </span>
             </div>
@@ -2561,11 +2575,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.11: Энергосбережение -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Энергосбережение<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Energy Saving</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Подраздел (3 параметра)
               </span>
             </div>
@@ -2595,11 +2609,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.12: Информация -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Информация<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Information</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Информационный экран (только просмотр)
               </span>
             </div>
@@ -2611,11 +2625,11 @@
 
           <!-- УРОВЕНЬ 2 — Пункт 9.13: Сброс к заводским настройкам -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
-            <div class="flex flex-wrap items-center gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Сброс к заводским настройкам<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Restore Factory Settings</span>
               </h3>
-              <span class="osd-val-badge ml-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
+              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 Нет / Да
               </span>
             </div>
@@ -2805,19 +2819,24 @@
             </thead>
             <tbody class="divide-y divide-slate-200/80 dark:divide-carbon-800">
               <tr>
-                <td data-label="Активный режим" class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">
+                <td data-label="Активный режим" class="py-3 pr-4 font-semibold text-slate-900 dark:text-white align-top">
                   HDR
                 </td>
-                <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300">
-                  Весь раздел <strong>Режим изобр</strong><span class="en-term font-normal italic"> (Picture Mode)</span>; все пункты раздела <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>, кроме <em>Напоминания о защите зрения</em>; в разделе <strong>Game+</strong> — <strong>DyDs TECH</strong>, <strong>Усиление цвета</strong>, <strong>Усиление контраста</strong>, <strong>Баланс теней</strong>, <strong>Ночной режим</strong>, <strong>Режим лупы</strong> и <strong>Визуальный режим Орлиный глаз</strong>, а <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Local Dimming)</span> включается принудительно (нельзя выбрать <em>Выкл</em>); в разделе <strong>Настр.Вв/Выв</strong> — <strong>Диапазон вывода</strong>.
+                <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300 space-y-1">
+                  <p>Весь раздел <strong>Режим изобр</strong><span class="en-term font-normal italic"> (Picture Mode)</span>.</p>
+                  <p>Все пункты раздела <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>, кроме <em>Напоминания о защите зрения</em>.</p>
+                  <p>В разделе <strong>Game+</strong> — <strong>DyDs TECH</strong>, <strong>Усиление цвета</strong>, <strong>Усиление контраста</strong>, <strong>Баланс теней</strong>, <strong>Ночной режим</strong>, <strong>Режим лупы</strong> и <strong>Визуальный режим Орлиный глаз</strong>, а <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Local Dimming)</span> включается принудительно (нельзя выбрать <em>Выкл</em>).</p>
+                  <p>В разделе <strong>Настр.Вв/Выв</strong> — <strong>Диапазон вывода</strong>.</p>
                 </td>
               </tr>
               <tr>
-                <td data-label="Активный режим" class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">
+                <td data-label="Активный режим" class="py-3 pr-4 font-semibold text-slate-900 dark:text-white align-top">
                   Adaptive-Sync <em class="font-normal text-slate-500 dark:text-slate-400">(G-SYNC / FreeSync)</em>
                 </td>
-                <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300">
-                  <strong>Режим лупы</strong>, <strong>Визуальный режим Орлиный глаз</strong>, <strong>Формат изобр.</strong> (в разделе <em>Настр.Изобр</em>), весь раздел <strong>PIP/PBP</strong>, а в <strong>Киберспортивном режиме</strong><span class="en-term font-normal italic"> (All Game Mode)</span> остаются доступными только профили <em>Широкий (обычный)</em> и <em>Режим sPX</em>.
+                <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300 space-y-1">
+                  <p><strong>Режим лупы</strong>, <strong>Визуальный режим Орлиный глаз</strong> и <strong>Формат изобр.</strong> (в разделе <em>Настр.Изобр</em>).</p>
+                  <p>Весь раздел <strong>PIP/PBP</strong>.</p>
+                  <p>В <strong>Киберспортивном режиме</strong><span class="en-term font-normal italic"> (All Game Mode)</span> остаются доступными только профили <em>Широкий (обычный)</em> и <em>Режим sPX</em>.</p>
                 </td>
               </tr>
               <tr>
@@ -3384,12 +3403,12 @@
   </main>
 
   <!-- Подвал -->
-  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-6 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-6 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
     <div>
       Справочное руководство по использованию OSD меню монитора <strong class="whitespace-nowrap">TITAN ARMY P275MS PLUS+</strong>
     </div>
     <div>
-      Редакция: <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-titan-100 text-titan-800 dark:bg-titan-950/90 dark:text-titan-400 border border-titan-200 dark:border-titan-800/80">от 8 декабря</span> · 2026
+      Редакция: <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-titan-100 text-titan-800 dark:bg-titan-950/90 dark:text-titan-400 border border-titan-200 dark:border-titan-800/80">от 9 декабря</span> · 2026
     </div>
   </footer>
 
@@ -3649,4 +3668,3 @@
   </script>
 </body>
 </html>
-
