@@ -184,6 +184,35 @@
       border-radius: 0.6rem !important;
     }
 
+    /* Мини-плашка значений для подпараметров 3-го уровня */
+    .osd-subval {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: #1e293b;
+    }
+    .dark .osd-subval {
+      color: #cbd5e1;
+      background-color: rgba(18, 20, 23, 0.9);
+      border: 1px solid #1e2328;
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.375rem;
+    }
+    body.reading-preview .osd-subval {
+      color: #1e293b !important;
+      background-color: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    @media print {
+      .osd-subval {
+        color: #1e293b !important;
+        background-color: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+
     /* Сброс зелёного выделения бейджей значений в нейтральный профиль при чтении */
     body.reading-preview .osd-val-badge {
       background-color: #F1F5F9 !important;
@@ -1517,7 +1546,7 @@
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Сбрасывает все параметры раздела «Настройки изображения» к заводским значениям по умолчанию.
+              Сбрасывает все параметры раздела <strong>Настройки изображения</strong> к заводским значениям по умолчанию.
             </p>
 
             <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
@@ -1876,7 +1905,7 @@
       <div id="section-5-body" class="osd-section-body px-5 sm:px-6 pb-5 sm:pb-6 pt-3.5 border-t border-slate-200/80 dark:border-carbon-800 space-y-4">
         
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          Раздел управления декоративной светодиодной подсветкой корпуса монитора, её цветами, яркостью и режимами свечения.
+          Раздел управления декоративной светодиодной подсветкой на задней панели корпуса монитора, её цветом, яркостью и режимами свечения.
         </p>
 
         <div class="space-y-3.5">
@@ -1888,7 +1917,8 @@
                 Подсветка<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Game Illumination</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл (по умолчанию: Вкл)
+                <span class="ru-term">Выкл / Вкл (по умолчанию: Вкл)</span>
+                <span class="en-term">Off / On (Default: On)</span>
               </span>
             </div>
 
@@ -1903,28 +1933,28 @@
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Световая полоса<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Led Bar</span>
               </h3>
-              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                4 параметра настройки
-              </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Позволяет настроить цвет светодиодов, интенсивность (яркость) их свечения, динамический режим работы подсветки, а также задать передний и задний цвета подсветки.
+              Подраздел из 5 дополнительных параметров для настройки цвета, яркости и световых эффектов подсветки.
             </p>
 
-            <!-- УРОВЕНЬ 3: Доступные подпараметры -->
-            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1.5 pl-4 list-disc border-t border-slate-200/70 dark:border-carbon-800 pt-2.5">
+            <!-- УРОВЕНЬ 3: Подпараметры и значения -->
+            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 pl-4 list-disc border-t border-slate-200/70 dark:border-carbon-800 pt-2.5">
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Цвет</strong><span class="en-term font-normal italic"> (Color)</span>: выбор оттенка свечения светодиодной полосы.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Цвет</span><span class="en-term">Color</span></strong><span class="en-term font-normal italic"> (Цвет)</span>: <span class="osd-subval"><span class="ru-term">Красный / Желтый / Зеленый / Голубой / Синий / Фиолетовый / Многоцветный</span><span class="en-term">Red / Yellow / Green / Cyan / Blue / Purple / Colorful</span></span> — выбор основного оттенка свечения светодиодной полосы.
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Яркость / Интенсивность</strong><span class="en-term font-normal italic"> (Intensity)</span>: регулировка яркости светодиодной подсветки.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Яркость</span><span class="en-term">Strength</span></strong><span class="en-term font-normal italic"> (Яркость)</span>: <span class="osd-subval"><span class="ru-term">Выделение / Стандарт / Мягкий</span><span class="en-term">Highlight / Standard / Soft</span></span> — регулировка интенсивности свечения светодиодной подсветки.
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Режим</strong><span class="en-term font-normal italic"> (Mode)</span>: выбор статического или динамического светового эффекта.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Режим</span><span class="en-term">Mode</span></strong><span class="en-term font-normal italic"> (Режим)</span>: <span class="osd-subval"><span class="ru-term">Стандарт / Пульсирование / Мигание / Чистая вода / Звезда / Цветной жемчуг / Цветная вода</span><span class="en-term">Normal / Breathe / Flicker / Plain Water / Star / Colorful Pearls / Colorful Water</span></span> — выбор статического или динамического светового эффекта.
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Передний цвет / Задний цвет</strong><span class="en-term font-normal italic"> (Front Color / Back Color)</span>: раздельная настройка переднего и заднего цветов для двухцветных или переливающихся режимов подсветки.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Цвет спереди</span><span class="en-term">Front Color</span></strong><span class="en-term font-normal italic"> (Цвет спереди)</span>: <span class="osd-subval"><span class="ru-term">Красный / Зеленый / Синий / Желтый / Фиолетовый / Голубой</span><span class="en-term">Red / Green / Blue / Yellow / Purple / Cyan</span></span> — выбор оттенка для передней зоны подсветки <em>(доступно не для всех режимов работы подсветки)</em>.
+              </li>
+              <li>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Цвет сзади</span><span class="en-term">Rear Color</span></strong><span class="en-term font-normal italic"> (Цвет сзади)</span>: <span class="osd-subval"><span class="ru-term">Красный / Зеленый / Синий / Желтый / Фиолетовый / Голубой</span><span class="en-term">Red / Green / Blue / Yellow / Purple / Cyan</span></span> — выбор оттенка для задней зоны подсветки <em>(доступно не для всех режимов работы подсветки)</em>.
               </li>
             </ul>
           </article>
@@ -1936,12 +1966,13 @@
                 Сброс подсветки<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Reset Game Illumination</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Сбрасывает все настройки раздела «RGB-подсветка» к заводским значениям по умолчанию.
+              Сбрасывает все настройки раздела <strong>RGB-подсветка</strong> к заводским значениям по умолчанию.
             </p>
           </article>
 
@@ -1983,7 +2014,7 @@
       <div id="section-6-body" class="osd-section-body px-5 sm:px-6 pb-5 sm:pb-6 pt-3.5 border-t border-slate-200/80 dark:border-carbon-800 space-y-4">
         
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          Раздел управления громкостью и отключением звука аудиосигнала, поступающего через цифровые видеовходы (DisplayPort / HDMI) на разъём для наушников/внешней акустики монитора.
+          Раздел управления громкостью и отключением звука аудиосигнала, поступающего через цифровые видеовходы (DisplayPort / HDMI) на 3,5-мм аудиоразъём монитора для подключения наушников или внешней акустики.
         </p>
 
         <div class="space-y-3.5">
@@ -1995,7 +2026,8 @@
                 Громкость<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Volume</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                0~100 (по умолчанию: 50)
+                <span class="ru-term">0 ... 100 (по умолчанию: 50)</span>
+                <span class="en-term">0 ... 100 (default: 50)</span>
               </span>
             </div>
 
@@ -2011,12 +2043,13 @@
                 Без звука<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Audio Mute</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Мгновенно отключает звук на аудиовыходе (переводит громкость в режим беззвучного воспроизведения / 0).
+              Мгновенно отключает звук на аудиовыходе, снижая уровень громкости до нуля.
             </p>
           </article>
 
@@ -2027,12 +2060,13 @@
                 Сбросить настройки звука<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Reset Audio Settings</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Сбрасывает все параметры раздела «Настройки звука» к заводским значениям по умолчанию.
+              Сбрасывает все параметры раздела <strong>Настройки звука</strong> к заводским значениям по умолчанию.
             </p>
           </article>
 
@@ -2050,7 +2084,7 @@
         <div class="flex items-center gap-2.5">
           <span class="w-1.5 h-6 rounded-full bg-titan-600 shrink-0"></span>
           <h2 id="section-7-heading" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-            <span class="mr-2.5">7.</span>PIP/PBP<em class="ml-2.5 font-normal text-slate-500 dark:text-slate-400">(Многооконный режим)</em>
+            <span class="mr-2.5">7.</span>PIP/PBP
           </h2>
         </div>
 
@@ -2096,25 +2130,29 @@
                 Режим PIP/PBP<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> PIP/PBP Mode</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Режим PIP / PBP 2Win 1:1
+                <span class="ru-term">Выкл / Режим PIP / PBP 2Win 1:1</span>
+                <span class="en-term">Off / PIP Mode / PBP 2Win 1:1</span>
               </span>
             </div>
 
             <ul class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-1.5 pl-4 list-disc">
               <li>
-                <strong class="text-slate-900 dark:text-white">Режим PIP</strong> <em class="text-slate-500 dark:text-slate-400">(Picture-in-Picture / «Картинка в картинке»)</em>: отображает небольшое дополнительное окно поверх основного экрана.
+                <strong class="text-slate-900 dark:text-white">Выкл</strong><span class="en-term font-normal italic"> (Off)</span>: отключает многооконный режим и выводит изображение с одного основного источника на весь экран.
               </li>
               <li>
-                <strong class="text-slate-900 dark:text-white">PBP 2Win 1:1</strong> <em class="text-slate-500 dark:text-slate-400">(Picture-by-Picture / «Картинка рядом с картинкой»)</em>: разделяет экран пополам на левую и правую части для одновременного вывода двух источников.
+                <strong class="text-slate-900 dark:text-white">Режим PIP</strong><span class="en-term font-normal italic"> (PIP Mode)</span> <em class="text-slate-500 dark:text-slate-400">(Picture-in-Picture / Картинка в картинке)</em>: отображает небольшое дополнительное окно поверх основного экрана.
+              </li>
+              <li>
+                <strong class="text-slate-900 dark:text-white">PBP 2Win 1:1</strong> <em class="text-slate-500 dark:text-slate-400">(Picture-by-Picture / Картинка рядом с картинкой)</em>: разделяет экран пополам на левую и правую части для одновременного вывода двух источников.
               </li>
             </ul>
           </article>
 
-          <!-- УРОВЕНЬ 2 — Пункт 7.2: Источник дополнительного окна -->
+          <!-- УРОВЕНЬ 2 — Пункт 7.2: Дополнительный источник -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                Источник дополнительного окна<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> SubWin Input Source</span>
+                Дополнительный источник<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Sub-Signal Source</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
                 DP / HDMI1 / HDMI2
@@ -2133,7 +2171,8 @@
                 Источник звука<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Audio Source</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Авто / DP / HDMI1 / HDMI2
+                <span class="ru-term">Авто / DP / HDMI1 / HDMI2</span>
+                <span class="en-term">Auto / DP / HDMI1 / HDMI2</span>
               </span>
             </div>
 
@@ -2142,51 +2181,72 @@
             </p>
           </article>
 
-          <!-- УРОВЕНЬ 2 — Пункт 7.4: Положение окна PIP -->
-          <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
+          <!-- УРОВЕНЬ 2 — Пункт 7.4: Положение PIP -->
+          <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                Положение окна PIP<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> PIP Position</span>
+                Положение PIP<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> PIP Position</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Правый верхний / Левый верхний / Правый нижний / Левый нижний угол
+                <span class="ru-term">Вверху справа / Вверху слева / Внизу справа / Внизу слева</span>
+                <span class="en-term">Top Right / Top Left / Bottom Right / Bottom Left</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               Выбирает угол экрана, в котором будет располагаться дополнительное окно в режиме PIP.
             </p>
+
+            <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
+              <svg class="osd-warn-icon w-[12px] h-[12px] text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span><strong>Примечание:</strong> функция недоступна при активном режиме <strong>PBP 2Win 1:1</strong>.</span>
+            </div>
           </article>
 
-          <!-- УРОВЕНЬ 2 — Пункт 7.5: Размер окна PIP -->
-          <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
+          <!-- УРОВЕНЬ 2 — Пункт 7.5: Размер PIP -->
+          <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                Размер окна PIP<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> PIP Size</span>
+                Размер PIP<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> PIP Size</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Малый / Средний / Большой
+                <span class="ru-term">Маленький / Средний / Большой</span>
+                <span class="en-term">Small / Medium / Large</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               Позволяет изменить размер дополнительного окна в режиме PIP.
             </p>
+
+            <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
+              <svg class="osd-warn-icon w-[12px] h-[12px] text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span><strong>Примечание:</strong> функция недоступна при активном режиме <strong>PBP 2Win 1:1</strong>.</span>
+            </div>
           </article>
 
-          <!-- УРОВЕНЬ 2 — Пункт 7.6: Смена окон местами -->
+          <!-- УРОВЕНЬ 2 — Пункт 7.6: Обмен окнами -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                Смена окон местами<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Window Swap</span>
+                Обмен окнами<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Window Swap</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Меняет местами изображения основного экрана и дополнительного окна в режиме PIP.
+              Меняет местами изображения основного экрана и дополнительного окна (в режиме PIP) либо левой и правой половин экрана (в режиме PBP).
             </p>
           </article>
 
@@ -2197,7 +2257,8 @@
                 Сброс PIP/PBP<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Reset PIP/PBP</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
@@ -2350,7 +2411,7 @@
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Сбрасывает все текущие параметры раздела «Настр.Вв/Выв» к заводским значениям по умолчанию.
+              Сбрасывает все текущие параметры раздела <strong>Настр.Вв/Выв</strong> к заводским значениям по умолчанию.
             </p>
           </article>
 
@@ -2833,7 +2894,7 @@
               </tr>
               <tr>
                 <td data-label="Активный режим" class="py-3 pr-4 font-semibold text-slate-900 dark:text-white align-top">
-                  Adaptive-Sync <em class="font-normal text-slate-500 dark:text-slate-400">(G-SYNC / FreeSync)</em>
+                  Adaptive-Sync
                 </td>
                 <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300 space-y-1">
                   <p><strong>Режим лупы</strong>, <strong>Визуальный режим Орлиный глаз</strong> и <strong>Формат изобр.</strong> (в разделе <em>Настр.Изобр</em>).</p>
@@ -2859,7 +2920,7 @@
               </tr>
               <tr>
                 <td data-label="Активный режим" class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">
-                  DyDs TECH: Сверхнизкая задержка
+                  DyDs TECH: ULL
                 </td>
                 <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300">
                   Регулировка <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> в разделе <strong>Game+</strong> (в остальных режимах работы <strong>DyDs TECH</strong> многозонная подсветка остаётся доступной).
@@ -3467,7 +3528,7 @@
       Справочное руководство по использованию OSD меню монитора <strong class="whitespace-nowrap">TITAN ARMY P275MS PLUS+</strong>
     </div>
     <div>
-      Редакция: <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-titan-100 text-titan-800 dark:bg-titan-950/90 dark:text-titan-400 border border-titan-200 dark:border-titan-800/80">от 10 декабря</span> · 2026
+      Редакция: <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-titan-100 text-titan-800 dark:bg-titan-950/90 dark:text-titan-400 border border-titan-200 dark:border-titan-800/80">от 11 декабря</span> · 2026
     </div>
   </footer>
 
