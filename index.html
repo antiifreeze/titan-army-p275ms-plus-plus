@@ -810,7 +810,7 @@
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Увеличивает изображение из центральной области экрана и выводит его в отдельном окне поверх картинки. Позволяет настроить размер окна, масштаб увеличения, положение на экране и параметры отдельного ночного режима для окна лупы.
+              Увеличивает изображение из центральной области экрана и выводит его в отдельном окне поверх картинки <em>(в разделе <strong>Game+</strong> эта же функция ошибочно переведена как <strong>Увеличение «Орлиный глаз»</strong>)</em>. Позволяет настроить размер окна, масштаб увеличения, положение на экране и параметры отдельного ночного режима для окна лупы.
             </p>
 
             <!-- Плашка предупреждения с треугольником и восклицательным знаком -->
@@ -883,7 +883,7 @@
     </section>
 
 
-    <!-- Раздел 2: Режим изобр (Picture Mode) -->
+    <!-- Раздел 2: Режим изобр. (Picture Mode) -->
     <section id="section-2" aria-labelledby="section-2-heading" class="rounded-2xl bg-white dark:bg-carbon-900 border border-slate-200 dark:border-carbon-800 shadow-sm overflow-hidden">
       
       <!-- Кликабельный заголовок аккордеона (сворачивается только в светлой/тёмной теме) -->
@@ -892,7 +892,7 @@
         <div class="flex items-center gap-2.5">
           <span class="w-1.5 h-6 rounded-full bg-titan-600 shrink-0"></span>
           <h2 id="section-2-heading" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-            <span class="mr-2.5">2.</span>Режим изобр<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Picture Mode</span>
+            <span class="mr-2.5">2.</span>Режим изобр.<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Picture Mode</span>
           </h2>
         </div>
 
@@ -1607,13 +1607,21 @@
                 Киберспортивный режим<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> All Game Mode</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Широкий (обычный) / 25&quot; / 1920x1080 / Режим sPX / FPS / Положение окна
+                <span class="ru-term">Широкий экран / 25&quot; / Режим sPX / 1920x1080 / FPS / Положение экрана</span>
+                <span class="en-term">Wide Screen / 25&quot; / sPX Mode / 1920x1080 / FPS / Window Position</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Изменяет распознаваемое ПК или игровой консолью разрешение и размер рабочей области экрана. Позволяет уменьшить область вывода под диагональ 25 дюймов или разрешение Full HD с попиксельным отображением «точка в точку» (<span class="font-mono text-xs">dot-by-dot</span>). В режиме <strong>sPX</strong> поддерживается функция <strong>ALLM</strong> (автоматический режим низкой задержки) для игровых консолей. Режим <strong>FPS</strong> позволяет переключаться на специальные киберспортивные соотношения сторон и разрешения.
+              Изменяет распознаваемое ПК или консолью разрешение и размер рабочей области экрана. Режим <strong>25&quot;</strong> уменьшает активную зону под 25-дюймовую диагональ с нестандартным разрешением (обычно <span class="font-mono text-xs">2368×1332</span> или <span class="font-mono text-xs">2304×1296</span>), а <strong>1920x1080</strong> переводит вывод в формат Full HD. Оба режима отображаются в меньшем окне с чёрными рамками по краям попиксельно <strong>точка в точку</strong> (<span class="font-mono text-xs">1:1</span>, без растягиваний и <em>«мыла»</em>, через изменение EDID, передаваемого источнику). В режиме <strong>sPX</strong> поддерживается консольная функция <strong>ALLM</strong>, а <strong>FPS</strong> добавляет в список доступных разрешений системы нестандартные киберспортивные форматы с соотношением сторон <span class="font-mono text-xs">4:3</span> и <span class="font-mono text-xs">5:4</span>.
             </p>
+
+            <!-- УРОВЕНЬ 3: Подпараметры -->
+            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 pl-4 list-disc border-t border-slate-200/70 dark:border-carbon-800 pt-2.5">
+              <li>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Положение экрана</span><span class="en-term">Window Position</span></strong><span class="en-term font-normal italic"> (Положение экрана)</span>: <span class="osd-subval"><span class="ru-term">Верх / Верхняя часть / Центр / Нижняя часть / Низ</span><span class="en-term">Top / Middle+ / Middle / Middle- / Bottom</span></span> — позволяет сместить уменьшенную рабочую область по вертикали в режимах <span class="font-mono text-xs">25&quot;</span> и <span class="font-mono text-xs">1920x1080</span>.
+              </li>
+            </ul>
 
             <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
               <svg class="osd-warn-icon w-[12px] h-[12px] text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1624,8 +1632,8 @@
               <div>
                 <strong>Примечание:</strong>
                 <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
-                  <li>в режимах попиксельного отображения «точка в точку» максимальная частота обновления экрана снижается из-за дополнительной обработки видеосигнала;</li>
-                  <li>при включении <strong>Adaptive-Sync</strong> доступны для выбора только <strong>Широкий (обычный)</strong><span class="en-term font-normal italic"> (Wide)</span> и <strong>Режим sPX</strong><span class="en-term font-normal italic"> (sPX Mode)</span>;</li>
+                  <li>в режимах попиксельного отображения <strong>точка в точку</strong> максимальная частота обновления экрана снижается из-за дополнительной обработки видеосигнала;</li>
+                  <li>при включении <strong>Adaptive-Sync</strong> доступны для выбора только <strong><span class="ru-term">Широкий экран</span><span class="en-term">Wide Screen</span></strong><span class="en-term font-normal italic"> (Широкий экран)</span> и <strong><span class="ru-term">Режим sPX</span><span class="en-term">sPX Mode</span></strong><span class="en-term font-normal italic"> (Режим sPX)</span>;</li>
                   <li>специальные разрешения в режиме <strong>FPS</strong> могут работать некорректно в зависимости от конфигурации системы и конкретного приложения.</li>
                 </ul>
               </div>
@@ -1639,12 +1647,13 @@
                 HDR
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / HDR Авто / HDR Игра / HDR Кино
+                <span class="ru-term">Выкл / Авто / HDR Game / HDR Movie</span>
+                <span class="en-term">Off / Auto / HDR Game / HDR Movie</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Активирует режим расширенного динамического диапазона (HDR) и позволяет выбрать оптимизацию под тип контента (автоматический режим, игры или фильмы).
+              Активирует режим расширенного динамического диапазона (HDR) и позволяет выбрать оптимизацию под тип контента (автоматический режим, игр или фильмов).
             </p>
 
             <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
@@ -1657,7 +1666,7 @@
                 <strong>Примечание:</strong>
                 <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
                   <li>для работы функции необходимо включить HDR как в меню монитора, так и в настройках подключённого источника сигнала (Windows / консоль);</li>
-                  <li>при включении HDR становятся недоступными: <strong>DyDs TECH</strong>, <strong>Усиление цвета</strong><span class="en-term font-normal italic"> (Color Enhancement)</span>, <strong>Усиление контраста</strong><span class="en-term font-normal italic"> (Contrast Enhancement)</span>, <strong>Баланс теней</strong><span class="en-term font-normal italic"> (Shadow Balance)</span>, <strong>Ночной режим</strong><span class="en-term font-normal italic"> (Night Vision Mode)</span>, <strong>Режим лупы</strong><span class="en-term font-normal italic"> (Magnifier Mode)</span>, <strong>Визуальный режим Орлиный глаз</strong><span class="en-term font-normal italic"> (Hawk-eye Vision)</span>, весь раздел <strong>Режим изобр</strong><span class="en-term font-normal italic"> (Picture Mode)</span>, все пункты <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>, кроме напоминания о защите зрения, а также <strong>Диапазон вывода</strong><span class="en-term font-normal italic"> (Quantization Range)</span> в разделе <strong>Настр.Вв/Выв</strong><span class="en-term font-normal italic"> (I/O Settings)</span>.</li>
+                  <li>при включении HDR становятся недоступными: <strong>DyDs TECH</strong>, <strong>Усиление цветов</strong><span class="en-term font-normal italic"> (Color Enhancement)</span>, <strong>Усиление контрастности</strong><span class="en-term font-normal italic"> (CR Enhancement)</span>, <strong>Баланс тёмных областей</strong><span class="en-term font-normal italic"> (Shadow Balance)</span>, <strong>Режим ночного видения</strong><span class="en-term font-normal italic"> (Night Vision Mode)</span>, <strong>Режим лупы</strong> <em>(в этом разделе — <strong>Увеличение «Орлиный глаз»</strong>)</em><span class="en-term font-normal italic"> (Magnifier Mode)</span>, <strong>Визуальный режим «Орлиный глаз»</strong><span class="en-term font-normal italic"> (Hawk-eye Vision)</span>, весь раздел <strong>Режим изобр.</strong><span class="en-term font-normal italic"> (Picture Mode)</span>, все пункты <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>, кроме напоминания о защите зрения, а также <strong>Диапазон вывода</strong><span class="en-term font-normal italic"> (Quantization Range)</span> в разделе <strong>Настр.Вв/Выв</strong><span class="en-term font-normal italic"> (I/O Settings)</span>.</li>
                 </ul>
               </div>
             </div>
@@ -1670,7 +1679,8 @@
                 Adaptive-Sync
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
@@ -1684,7 +1694,7 @@
                 <line x1="12" y1="9" x2="12" y2="13"/>
                 <line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
-              <span><strong>Примечание:</strong> при включении Adaptive-Sync блокируются <strong>Режим лупы</strong><span class="en-term font-normal italic"> (Magnifier Mode)</span>, <strong>Визуальный режим Орлиный глаз</strong><span class="en-term font-normal italic"> (Hawk-eye Vision)</span>, <strong>Формат изображения</strong><span class="en-term font-normal italic"> (Aspect Ratio)</span> (в разделе <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>), меню <strong>Многооконного режима (PIP/PBP)</strong>, а в <strong>Киберспортивном режиме</strong><span class="en-term font-normal italic"> (All Game Mode)</span> остаются доступными только <strong>Широкий (обычный)</strong><span class="en-term font-normal italic"> (Wide)</span> и <strong>Режим sPX</strong><span class="en-term font-normal italic"> (sPX Mode)</span>.</span>
+              <span><strong>Примечание:</strong> при включении Adaptive-Sync блокируются <strong>Режим лупы</strong> <em>(в этом разделе — <strong>Увеличение «Орлиный глаз»</strong>)</em><span class="en-term font-normal italic"> (Magnifier Mode)</span>, <strong>Визуальный режим «Орлиный глаз»</strong><span class="en-term font-normal italic"> (Hawk-eye Vision)</span>, <strong>Формат изобр.</strong><span class="en-term font-normal italic"> (Aspect Ratio)</span> (в разделе <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>), меню <strong>Многооконного режима (PIP/PBP)</strong>, а в <strong>Киберспортивном режиме</strong><span class="en-term font-normal italic"> (All Game Mode)</span> остаются доступными только <strong>Широкий экран</strong><span class="en-term font-normal italic"> (Wide Screen)</span> и <strong>Режим sPX</strong><span class="en-term font-normal italic"> (sPX Mode)</span>.</span>
             </div>
           </article>
 
@@ -1695,7 +1705,8 @@
                 DyDs TECH
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Низкий / Средний / Высокий / Сверхнизкая задержка
+                <span class="ru-term">Выкл / Низкий / Средний / Высокий / Сверхнизкая задержка</span>
+                <span class="en-term">Off / Low / Middle / High / Ultra-low Latency</span>
               </span>
             </div>
 
@@ -1713,7 +1724,7 @@
                 <strong>Примечание:</strong>
                 <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
                   <li>в зависимости от выбранного уровня и отображаемого контента общая яркость экрана может визуально снижаться;</li>
-                  <li>в режиме <strong>Сверхнизкая задержка</strong> регулировка <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> становится недоступной;</li>
+                  <li>в режиме <strong>Сверхнизкая задержка</strong><span class="en-term font-normal italic"> (Ultra-low Latency)</span> регулировка <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> становится недоступной;</li>
                   <li>функция недоступна при активном HDR.</li>
                 </ul>
               </div>
@@ -1727,12 +1738,13 @@
                 Локал. затемн.<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Localdimming</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Низкий / Средний / Средний-плавный / Высокий / Сильный-плавный
+                <span class="ru-term">Выкл / Низкий / Средний / Средний-сглаженный / Высокий / Высокий-сглаженный</span>
+                <span class="en-term">Off / Low / Middle / Middle-Smooth / High / High-Smooth</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Управляет 1152 зонами подсветки Mini LED, независимо регулируя яркость отдельных участков экрана для достижения глубокого чёрного цвета и высокого контраста. В режимах с пометкой «плавный» интенсивность работы зон автоматически адаптируется под отображаемую сцену.
+              Управляет 1152 зонами подсветки Mini LED, независимо регулируя яркость отдельных участков экрана для достижения глубокого чёрного цвета и высокого контраста. В режимах с пометкой <em>сглаженный</em> интенсивность работы зон автоматически адаптируется под отображаемую сцену.
             </p>
 
             <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
@@ -1741,7 +1753,7 @@
                 <line x1="12" y1="9" x2="12" y2="13"/>
                 <line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
-              <span><strong>Примечание:</strong> недоступно, если в пункте <strong>DyDs TECH</strong> выбран режим <strong>Сверхнизкая задержка</strong>.</span>
+              <span><strong>Примечание:</strong> недоступно, если в пункте <strong>DyDs TECH</strong> выбран режим <strong>Сверхнизкая задержка</strong><span class="en-term font-normal italic"> (Ultra-low Latency)</span>.</span>
             </div>
           </article>
 
@@ -1751,46 +1763,43 @@
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Улучш. изображения<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Picture Enhancement</span>
               </h3>
-              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Подраздел (10 параметров)
-              </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Группа дополнительных аппаратных алгоритмов коррекции изображения, разгона матрицы, подавления ореолов подсветки и оверклокинга частоты обновления.
+              Подраздел из 10 дополнительных параметров и аппаратных алгоритмов коррекции изображения, разгона матрицы, подавления ореолов подсветки и разгона частоты обновления.
             </p>
 
             <!-- УРОВЕНЬ 3: Подпараметры и значения -->
             <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 pl-4 list-disc border-t border-slate-200/70 dark:border-carbon-800 pt-2.5">
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Усиление цвета</strong><span class="en-term font-normal italic"> (Color Enhancement)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Уровень 1~10</span>): повышает общую насыщенность цветов изображения по 10-ступенчатой шкале. <em>Ограничение: недоступно при активном HDR.</em>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Усиление цветов</span><span class="en-term">Color Enhancement</span></strong><span class="en-term font-normal italic"> (Усиление цветов)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Уровень 1 ... Уровень 5</span><span class="en-term">Off / Level 1 ... Level 5</span></span> — повышает общую насыщенность цветов изображения по 5-ступенчатой шкале. <em>Ограничение: недоступно при активном HDR.</em>
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Усиление контраста</strong><span class="en-term font-normal italic"> (Contrast Enhancement)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Уровень 1~5</span>): усиливает общий контраст изображения по 5-ступенчатой шкале. <em>Ограничение: недоступно при активном HDR.</em>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Усиление контрастности</span><span class="en-term">CR Enhancement</span></strong><span class="en-term font-normal italic"> (Усиление контрастности)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Уровень 1 ... Уровень 5</span><span class="en-term">Off / Level 1 ... Level 5</span></span> — усиливает общий контраст изображения по 5-ступенчатой шкале. <em>Ограничение: недоступно при активном HDR.</em>
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Баланс теней</strong><span class="en-term font-normal italic"> (Shadow Balance)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">0~100, по умолчанию: 50</span>): регулирует яркость тёмных тонов и общую светлоту сцены. <em>Ограничение: недоступно при активном HDR.</em>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Баланс тёмных областей</span><span class="en-term">Shadow Balance</span></strong><span class="en-term font-normal italic"> (Баланс тёмных областей)</span>: <span class="osd-subval"><span class="ru-term">0 ... 100 (по умолчанию: 50)</span><span class="en-term">0 ... 100 (default: 50)</span></span> — регулирует яркость тёмных тонов и общую светлоту сцены. <em>Ограничение: недоступно при активном HDR.</em>
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Ночной режим</strong><span class="en-term font-normal italic"> (Night Vision Mode)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Уровень 1~2 / Авто уровень 1~2</span>): распознаёт тёмные участки кадра и высветляет их, сохраняя детали в светлых областях. <em>Ограничение: недоступно при активном HDR.</em>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Режим ночного видения</span><span class="en-term">Night Vision Mode</span></strong><span class="en-term font-normal italic"> (Режим ночного видения)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Уровень 1 / Уровень 2 / Автоматический 1 / Автоматический 2</span><span class="en-term">Off / Level 1 / Level 2 / Auto Level 1 / Auto Level 2</span></span> — распознаёт тёмные участки кадра и высветляет их, сохраняя детали в светлых областях. <em>Ограничение: недоступно при активном HDR.</em>
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Суперразрешение</strong><span class="en-term font-normal italic"> (Super Resolution)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Уровень 1~5</span>): повышает контурную чёткость и визуальную детализацию изображения.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Сверхразрешение</span><span class="en-term">Super Resolution</span></strong><span class="en-term font-normal italic"> (Сверхразрешение)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Уровень 1 ... Уровень 5</span><span class="en-term">Off / Level 1 ... Level 5</span></span> — повышает контурную чёткость и визуальную детализацию изображения.
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Динамический OD (Overdrive)</strong><span class="en-term font-normal italic"> (Dynamic OD)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Уровень 1~3 / Максимальная скорость</span>): регулирует разгон времени отклика матрицы (Overdrive) для уменьшения шлейфов за движущимися объектами. В зависимости от текущей частоты обновления и выбранного уровня OD могут появляться артефакты разгона (обратные шлейфы / двоение).
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Overdrive</span><span class="en-term">Dynamic OD</span></strong><span class="en-term font-normal italic"> (Overdrive)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Уровень 1 / Уровень 2 / Уровень 3 / Максимальный</span><span class="en-term">Off / Level 1 / Level 2 / Level 3 / Top Speed</span></span> — регулирует разгон времени отклика матрицы (Overdrive) для уменьшения шлейфов за движущимися объектами. В зависимости от текущей частоты обновления и выбранного уровня OD могут появляться артефакты разгона (обратные шлейфы / двоение).
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Контроль ореолов</strong><span class="en-term font-normal italic"> (Halo Control)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">0~100</span>): подавляет эффект свечения (ореолов / блюминга) вокруг ярких объектов на тёмном фоне при работе локального затемнения Mini LED.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Разгон</span><span class="en-term">Over Clock</span></strong><span class="en-term font-normal italic"> (Разгон)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Вкл</span><span class="en-term">Off / On</span></span> — повышает максимальную частоту обновления монитора со штатных 320Гц до 345Гц.
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Сверхбыстрый игровой режим</strong><span class="en-term font-normal italic"> (Ultra-Fast Game Mode)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): минимизирует задержку обработки входного сигнала. В данной модели монитора этот режим находится в постоянно включённом состоянии.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Контроль ореолов</span><span class="en-term">Halo Control</span></strong><span class="en-term font-normal italic"> (Контроль ореолов)</span>: <span class="osd-subval"><span class="ru-term">0 ... 100 (по умолчанию: 0)</span><span class="en-term">0 ... 100 (default: 0)</span></span> — подавляет эффект свечения (ореолов / блюминга) вокруг ярких объектов на тёмном фоне при работе локального затемнения Mini LED.
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Оверклокинг</strong><span class="en-term font-normal italic"> (Overclock)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): повышает максимальную частоту обновления монитора со штатных 320Гц до 345Гц.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Режим Game Rush</span><span class="en-term">Game Rush Mode</span></strong><span class="en-term font-normal italic"> (Режим Game Rush)</span>: фирменный режим минимизации задержки обработки входного сигнала. В данной модели монитора находится в постоянно активном состоянии и в OSD-меню отображается неактивным <em>(заблокированным)</em>.
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Сброс улучшения изображения</strong><span class="en-term font-normal italic"> (Reset Picture Enhancement)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): сбрасывает все параметры данного подраздела к заводским значениям по умолчанию.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Сброс настроек</span><span class="en-term">Reset Picture Enhancement</span></strong><span class="en-term font-normal italic"> (Сброс настроек)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Вкл</span><span class="en-term">Off / On</span></span> — сбрасывает все параметры данного подраздела к заводским значениям по умолчанию.
               </li>
             </ul>
           </article>
@@ -1801,66 +1810,51 @@
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Игровые функции<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Game Aid</span>
               </h3>
-              <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Подраздел (8 инструментов)
-              </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Набор встроенных аппаратных оверлеев и экранных инструментов (счётчик герцовки, прицелы, таймеры, лупа, «Орлиный глаз» и разметка для стыковки нескольких дисплеев).
+              Подраздел из 9 встроенных аппаратных оверлеев и экранных инструментов (счётчик герцовки, прицелы, таймеры, лупа, «Орлиный глаз» и разметка для стыковки нескольких дисплеев).
             </p>
 
             <!-- УРОВЕНЬ 3: Подпараметры и значения -->
             <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 pl-4 list-disc border-t border-slate-200/70 dark:border-carbon-800 pt-2.5">
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Частота обновления</strong><span class="en-term font-normal italic"> (Refresh Rate)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл, по умолчанию: Выкл</span>): выводит поверх экрана текущую частоту обновления сигнала со стороны операционной системы.
-                <ul class="list-disc pl-5 mt-1 space-y-0.5">
-                  <li><strong>Положение на экране</strong><span class="en-term font-normal italic"> (Position)</span>: Правый верхний / Левый верхний / Правый нижний / Левый нижний угол.</li>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Частота обновления</span><span class="en-term">Refresh Rate</span></strong><span class="en-term font-normal italic"> (Частота обновления)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Вкл</span><span class="en-term">Off / On</span></span> — выводит поверх экрана текущую частоту обновления сигнала со стороны операционной системы. Положение на экране: <span class="osd-subval"><span class="ru-term">Справа сверху / Слева сверху / Справа снизу / Слева снизу</span><span class="en-term">Top Right / Top Left / Bottom Right / Bottom Left</span></span>.
+              </li>
+              <li>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Прицел</span><span class="en-term">Game Crosshair</span></strong><span class="en-term font-normal italic"> (Прицел)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Вкл</span><span class="en-term">Off / On</span></span> — отображает аппаратное перекрестие в центре экрана. После включения доступен выбор формы перекрестия: <span class="osd-subval"><span class="ru-term">Прицел1 ... Прицел7</span><span class="en-term">Crosshair1 ... Crosshair7</span></span>.
+              </li>
+              <li>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Цвет прицела</span><span class="en-term">Crosshair Color</span></strong><span class="en-term font-normal italic"> (Цвет прицела)</span>: <span class="osd-subval"><span class="ru-term">Красный / Желтый / Зеленый / Голубой / Синий / Фиолетовый / Белый / Авто (по умолчанию: Авто)</span><span class="en-term">Red / Yellow / Green / Cyan / Blue / Purple / White / Auto (default: Auto)</span></span> — выбор цвета перекрестия (в режиме <strong>Авто</strong><span class="en-term font-normal italic"> (Auto)</span> цвет прицела в реальном времени подстраивается под фон в центре экрана для максимального контраста).
+              </li>
+              <li>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Секундомер</span><span class="en-term">Stop Watch</span></strong><span class="en-term font-normal italic"> (Секундомер)</span>: <span class="osd-subval">15:00 / 30:00 / 45:00 / 60:00</span> — экранный таймер прямого отсчёта для отслеживания прошедшего времени.
+              </li>
+              <li>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Игровое время</span><span class="en-term">Game Time</span></strong><span class="en-term font-normal italic"> (Игровое время)</span>: <span class="osd-subval">15:00 / 30:00 / 45:00 / 60:00</span> — экранный таймер обратного отсчёта заданного интервала времени.
+              </li>
+              <li>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Увеличение «Орлиный глаз»</span><span class="en-term">Magnifier Mode</span></strong> <em>(<strong>Режим лупы</strong>)</em><span class="en-term font-normal italic"> (Увеличение «Орлиный глаз»)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Вкл</span><span class="en-term">Off / On</span></span> — увеличивает центральную область кадра и выводит её в отдельном окне поверх экрана <em>(основное название этого инструмента в меню <strong>T.I.</strong> и в прошивке — <strong>Режим лупы</strong>, а в этом разделе пункт переведён с ошибкой)</em>. <em>Ограничение: недоступно при включённых HDR или Adaptive-Sync.</em>
+                <ul class="list-disc pl-5 mt-1 space-y-1">
+                  <li><strong><span class="ru-term">Размер окна</span><span class="en-term">Window Size</span></strong>: <span class="osd-subval"><span class="ru-term">Маленький / Средний / Большой</span><span class="en-term">Small / Medium / Large</span></span>.</li>
+                  <li><strong><span class="ru-term">Масштаб окна</span><span class="en-term">Window Magnification</span></strong>: <span class="osd-subval">х1.5 / х2 / х4</span>.</li>
+                  <li><strong><span class="ru-term">Положение окна</span><span class="en-term">Window Position</span></strong>: <span class="osd-subval"><span class="ru-term">Справа сверху / Слева сверху / По центру / Справа снизу / Слева снизу</span><span class="en-term">Top Right / Top Left / Medium / Bottom Right / Bottom Left</span></span>.</li>
+                  <li><strong><span class="ru-term">Ночной режим</span><span class="en-term">Night Vision Mode</span></strong> (внутри окна): <span class="osd-subval"><span class="ru-term">Выкл / Вкл</span><span class="en-term">Off / On</span></span>.</li>
                 </ul>
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">AI Игровой прицел</strong><span class="en-term font-normal italic"> (AI Game Crosshair)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл, по умолчанию: Выкл</span>): отображает аппаратное перекрестие в центре экрана.
-                <ul class="list-disc pl-5 mt-1 space-y-0.5">
-                  <li><strong>Форма прицела</strong><span class="en-term font-normal italic"> (Crosshair Shape)</span>: <span class="font-mono text-xs">Прицел 1~6</span>.</li>
-                  <li><strong>Цвет прицела</strong><span class="en-term font-normal italic"> (Crosshair Color)</span>: Красный / Жёлтый / Зелёный / Циан / Синий / Фиолетовый / Белый / <strong>Авто</strong> (в режиме «Авто» цвет перекрестия в реальном времени подстраивается под фон в центре экрана для максимального контраста).</li>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Визуальный режим «Орлиный глаз»</span><span class="en-term">Hawk-eye Vision</span></strong><span class="en-term font-normal italic"> (Визуальный режим «Орлиный глаз»)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Вкл</span><span class="en-term">Off / On</span></span> — локально повышает яркость выбранной прямоугольной зоны экрана для улучшения видимости в тёмных участках. <em>Ограничение: недоступно при включённых Adaptive-Sync или HDR.</em>
+                <ul class="list-disc pl-5 mt-1 space-y-1">
+                  <li><strong><span class="ru-term">Размер окна</span><span class="en-term">Window Size</span></strong>: <span class="osd-subval"><span class="ru-term">Маленький / Средний / Большой</span><span class="en-term">Small / Medium / Large</span></span>.</li>
+                  <li><strong><span class="ru-term">Положение окна</span><span class="en-term">Window Position</span></strong>: <span class="osd-subval"><span class="ru-term">Справа сверху / Слева сверху / По центру / Справа снизу / Слева снизу</span><span class="en-term">Top Right / Top Left / Medium / Bottom Right / Bottom Left</span></span>.</li>
+                  <li><strong><span class="ru-term">Яркость окна</span><span class="en-term">Window Brightness</span></strong>: <span class="osd-subval"><span class="ru-term">Уровень 1 ... Уровень 5</span><span class="en-term">Level 1 ... Level 5</span></span>.</li>
                 </ul>
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Таймер прямого отсчёта</strong><span class="en-term font-normal italic"> (Count Timer)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): экранный секундомер для отслеживания прошедшего времени.
-                <ul class="list-disc pl-5 mt-1 space-y-0.5">
-                  <li><strong>Длительность</strong><span class="en-term font-normal italic"> (Timer)</span>: <span class="font-mono text-xs">15:00 / 30:00 / 45:00 / 60:00</span>.</li>
-                  <li><strong>Положение на экране</strong><span class="en-term font-normal italic"> (Position)</span>: Правый верхний / Левый верхний / Правый нижний / Левый нижний угол.</li>
-                </ul>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Помощь в выравнивании</span><span class="en-term">Alignment Aid</span></strong><span class="en-term font-normal italic"> (Помощь в выравнивании)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Вкл</span><span class="en-term">Off / On</span></span> — выводит на края экрана координатные шкалы/метки для точного физического выравнивания нескольких мониторов в мультимониторной конфигурации.
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200">Таймер обратного отсчёта</strong><span class="en-term font-normal italic"> (Countdown)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): экранный таймер обратного отсчёта заданного интервала времени.
-                <ul class="list-disc pl-5 mt-1 space-y-0.5">
-                  <li><strong>Длительность</strong><span class="en-term font-normal italic"> (Timer)</span>: <span class="font-mono text-xs">15:00 / 30:00 / 45:00 / 60:00</span>.</li>
-                  <li><strong>Положение на экране</strong><span class="en-term font-normal italic"> (Position)</span>: Правый верхний / Левый верхний / Правый нижний / Левый нижний угол.</li>
-                </ul>
-              </li>
-              <li>
-                <strong class="text-slate-800 dark:text-slate-200">Режим лупы</strong><span class="en-term font-normal italic"> (Magnifier Mode)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): увеличивает центральную область кадра и выводит её в отдельном окне поверх экрана. <em>Ограничение: недоступно при включённых HDR или Adaptive-Sync.</em>
-                <ul class="list-disc pl-5 mt-1 space-y-0.5">
-                  <li><strong>Размер окна</strong><span class="en-term font-normal italic"> (Window Size)</span>: Малый / Средний / Большой.</li>
-                  <li><strong>Кратность увеличения</strong><span class="en-term font-normal italic"> (Magnification)</span>: <span class="font-mono text-xs">×1.5 / ×2 / ×4</span>.</li>
-                  <li><strong>Положение окна</strong><span class="en-term font-normal italic"> (Window Position)</span>: Правый верхний / Левый верхний / Правый нижний / Левый нижний угол.</li>
-                  <li><strong>Ночной режим</strong><span class="en-term font-normal italic"> (Night Vision Mode)</span> (внутри окна): Выкл / Вкл.</li>
-                </ul>
-              </li>
-              <li>
-                <strong class="text-slate-800 dark:text-slate-200">Визуальный режим Орлиный глаз</strong><span class="en-term font-normal italic"> (Hawk-eye Vision)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): локально повышает яркость выбранной прямоугольной зоны экрана для улучшения видимости в тёмных участках. <em>Ограничение: недоступно при включённых Adaptive-Sync или HDR.</em>
-                <ul class="list-disc pl-5 mt-1 space-y-0.5">
-                  <li><strong>Размер окна</strong><span class="en-term font-normal italic"> (Window Size)</span>: Малый / Средний / Большой.</li>
-                  <li><strong>Положение окна</strong><span class="en-term font-normal italic"> (Window Position)</span>: Правый верхний / Левый верхний / Центр / Правый нижний / Левый нижний угол.</li>
-                  <li><strong>Яркость окна</strong><span class="en-term font-normal italic"> (Window Brightness)</span>: <span class="font-mono text-xs">Уровень 1~5</span>.</li>
-                </ul>
-              </li>
-              <li>
-                <strong class="text-slate-800 dark:text-slate-200">Выравнивание дисплеев</strong><span class="en-term font-normal italic"> (Display Alignment)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): выводит на края экрана координатные шкалы/метки для точного физического выравнивания нескольких мониторов в мультимониторной конфигурации.
-              </li>
-              <li>
-                <strong class="text-slate-800 dark:text-slate-200">Сброс игровых функций</strong><span class="en-term font-normal italic"> (Reset Game Aid)</span> (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">Выкл / Вкл</span>): сбрасывает настройки подраздела «Игровые функции» к значениям по умолчанию.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Сброс настроек</span><span class="en-term">Reset Game Aid</span></strong><span class="en-term font-normal italic"> (Сброс настроек)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Вкл</span><span class="en-term">Off / On</span></span> — сбрасывает настройки подраздела <strong>Игровые функции</strong> к значениям по умолчанию.
               </li>
             </ul>
           </article>
@@ -2315,7 +2309,8 @@
                 Входной сигнал<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Input Signal</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Авто / DP / HDMI1 / HDMI2 (по умолчанию: Авто)
+                <span class="ru-term">Авто / DP / HDMI1 / HDMI2 (по умолчанию: Авто)</span>
+                <span class="en-term">Auto / DP / HDMI1 / HDMI2 (default: Auto)</span>
               </span>
             </div>
 
@@ -2331,7 +2326,8 @@
                 Быстрая загрузка<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Quick Boot</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
@@ -2340,14 +2336,15 @@
             </p>
           </article>
 
-          <!-- УРОВЕНЬ 2 — Пункт 8.3: DSC (Display Stream Compression) -->
+          <!-- УРОВЕНЬ 2 — Пункт 8.3: DSC -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 DSC <em class="font-normal text-slate-500 dark:text-slate-400">(Display Stream Compression)</em>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
@@ -2356,14 +2353,15 @@
             </p>
           </article>
 
-          <!-- УРОВЕНЬ 2 — Пункт 8.4: DDC/CI (Display Data Channel / Command Interface) -->
+          <!-- УРОВЕНЬ 2 — Пункт 8.4: DDC/CI -->
           <article class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2">
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 DDC/CI <em class="font-normal text-slate-500 dark:text-slate-400">(Display Data Channel / Command Interface)</em>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
@@ -2379,12 +2377,13 @@
                 Диапазон вывода<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Quantization Range</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Авто / RGB Полный (0~255) / RGB Ограниченный (16~235) (по умолчанию: Авто)
+                <span class="ru-term">Полный RGB (0~255) / Предел RGB (16~235) / Авто (по умолчанию: Авто)</span>
+                <span class="en-term">RGB Full (0~255) / RGB Limit (16~235) / Auto (default: Auto)</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Определяет выходной диапазон RGB монитора.
+              Задаёт динамический диапазон яркости <em>(квантования)</em> входящего RGB-сигнала — полный компьютерный (<span class="font-mono text-xs">0~255</span>) или ограниченный телевизионный (<span class="font-mono text-xs">16~235</span>). Режим <em><strong><span class="ru-term">Авто</span><span class="en-term">Auto</span></strong></em> подбирает его самостоятельно по параметрам источника.
             </p>
 
             <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
@@ -2404,7 +2403,8 @@
                 Сброс Настр. I/O<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Reset I/O Settings</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
@@ -2730,22 +2730,22 @@
             <tbody class="divide-y divide-slate-200/80 dark:divide-carbon-800">
               <tr>
                 <td data-label="Технология" class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">
-                  DyDs TECH 2.0<em class="font-normal text-slate-500 dark:text-slate-400">(Dynamic OD + Strobing)</em>
+                  DyDs TECH 2.0 <em class="font-normal text-slate-500 dark:text-slate-400">(Dynamic Display)</em>
                 </td>
                 <td data-label="Описание" class="py-3 text-slate-700 dark:text-slate-300 space-y-1.5">
                   <p>
-                    Фирменная технология <strong>вставки чёрного кадра (стробирования подсветки)</strong> для устранения инерционного смазывания движущихся объектов (эффекта <em>sample-and-hold</em>). Поддерживает одновременную работу стробирования и <strong>Adaptive-Sync</strong>, начиная с версии <strong>2.0</strong>. И на данной модели Mini LED монитора представлена двумя профилями:
+                    Фирменная технология управления подсветкой от Titan Army <em>(также известна как <strong>Black Hole Vision</strong>)</em>, повышающая чёткость изображения в динамичных сценах и снижающая шлейфы <em>(motion blur)</em> и задержку подсветки за счёт <strong>вставки чёрного кадра</strong> <em>(стробирования)</em> и точного управления зонами <strong>Mini-LED</strong> подсветки. Поддерживает одновременную работу стробирования и <strong>Adaptive-Sync</strong>, начиная с версии <strong>2.0</strong>, и в данной модели представлена двумя профилями:
                   </p>
                   <ul class="list-disc pl-5 space-y-1">
                     <li>
-                      <strong>DyDs/ULL</strong> <em class="text-slate-500 dark:text-slate-400">(Ultra Low Latency)</em> — режим сверхнизкой задержки для FPS-шутеров (отключает <strong>Local dimming</strong> ради минимального отклика);
+                      <strong>DyDs/ULL</strong> <em class="text-slate-500 dark:text-slate-400">(Ultra Low Latency)</em> — режим сверхнизкой задержки для FPS-шутеров: подавляет задержку подсветки, смазывание и визуальное дрожание при резких разворотах или стрельбе (отключает <strong>Local dimming</strong> ради минимального отклика);
                     </li>
                     <li>
-                      <strong>DyDs/LD</strong> <em class="text-slate-500 dark:text-slate-400">(Local dimming)</em> — режим для MOBA и AAA-игр, объединяющий чёткость стробирования с позонным локальным затемнением для сохранения контраста.
+                      <strong>DyDs/LD</strong> <em class="text-slate-500 dark:text-slate-400">(Local dimming)</em> — режим для MOBA, RPG и сюжетных AAA-игр: объединяет чёткость стробирования с позонным локальным затемнением Mini-LED подсветки, корректирует кривую яркости и убирает <em>«серую дымку»</em> в тёмных сценах, сохраняя контраст.
                     </li>
                   </ul>
                   <p>
-                    Снижает общую яркость и несовместима с HDR.
+                    Включение <strong>HDR</strong> блокирует работу всех режимов <strong>DyDs</strong> (как и коррекцию тёмных участков через <strong>Ночной режим</strong><span class="en-term font-normal italic"> (Night Vision Mode)</span>), поэтому для максимальной чёткости в движении монитор используется в <strong>SDR</strong>-режиме. Как и любая технология стробирования подсветки, <strong>DyDs TECH</strong> (особенно в режиме <strong>DyDs/ULL</strong>) снижает общую яркость экрана ради резкости движущихся объектов.
                   </p>
                 </td>
               </tr>
@@ -2759,10 +2759,10 @@
               </tr>
               <tr>
                 <td data-label="Технология" class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">
-                  Динамический OD <em class="font-normal text-slate-500 dark:text-slate-400">(Overdrive)</em>
+                  Overdrive <em class="font-normal text-slate-500 dark:text-slate-400">(Dynamic OD)</em>
                 </td>
                 <td data-label="Описание" class="py-3 text-slate-700 dark:text-slate-300">
-                  Подача повышенного управляющего напряжения на кристаллы матрицы для ускорения их переключения и уменьшения шлейфов в движении. Оптимальный баланс скорости и чистоты картинки даёт <strong>Уровень 3</strong>, тогда как избыточный разгон (<em>Максимальная скорость</em>) вызывает обратный эффект — светлые или тёмные контурные ореолы (<em>овершут</em>).
+                  Подача повышенного управляющего напряжения на кристаллы матрицы для ускорения их переключения и уменьшения шлейфов в движении. Оптимальный баланс скорости и чистоты картинки даёт <strong>Уровень 3</strong>, тогда как избыточный разгон (<em>Максимальный / Top Speed</em>) вызывает обратный эффект — светлые или тёмные контурные ореолы (<em>овершут</em>).
                 </td>
               </tr>
               <tr>
@@ -2856,9 +2856,9 @@
                   HDR
                 </td>
                 <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300 space-y-1">
-                  <p>Весь раздел <strong>Режим изобр</strong><span class="en-term font-normal italic"> (Picture Mode)</span>.</p>
+                  <p>Весь раздел <strong>Режим изображения</strong><span class="en-term font-normal italic"> (Picture Mode)</span>.</p>
                   <p>Все пункты раздела <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>, кроме <em>Напоминания о защите зрения</em>.</p>
-                  <p>В разделе <strong>Game+</strong> — <strong>DyDs TECH</strong>, <strong>Усиление цвета</strong>, <strong>Усиление контраста</strong>, <strong>Баланс теней</strong>, <strong>Ночной режим</strong>, <strong>Режим лупы</strong> и <strong>Визуальный режим Орлиный глаз</strong>, а <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> включается принудительно (нельзя выбрать <em>Выкл</em>).</p>
+                  <p>В разделе <strong>Game+</strong> — <strong>DyDs TECH</strong>, <strong>Усиление цветов</strong>, <strong>Усиление контрастности</strong>, <strong>Баланс тёмных областей</strong>, <strong>Режим ночного видения</strong>, <strong>Режим лупы</strong> и <strong>Визуальный режим «Орлиный глаз»</strong>, а <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> включается принудительно (нельзя выбрать <em>Выкл</em>).</p>
                   <p>В разделе <strong>Настр.Вв/Выв</strong> — <strong>Диапазон вывода</strong>.</p>
                 </td>
               </tr>
@@ -2867,9 +2867,9 @@
                   Adaptive-Sync
                 </td>
                 <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300 space-y-1">
-                  <p><strong>Режим лупы</strong>, <strong>Визуальный режим Орлиный глаз</strong> и <strong>Формат изобр.</strong> (в разделе <em>Настр.Изобр</em>).</p>
+                  <p><strong>Режим лупы</strong>, <strong>Визуальный режим «Орлиный глаз»</strong> и <strong>Формат изобр.</strong> (в разделе <em>Настр.Изобр</em>).</p>
                   <p>Весь раздел <strong>PIP/PBP</strong>.</p>
-                  <p>В <strong>Киберспортивном режиме</strong><span class="en-term font-normal italic"> (All Game Mode)</span> остаются доступными только профили <em>Широкий (обычный)</em> и <em>Режим sPX</em>.</p>
+                  <p>В <strong>Киберспортивном режиме</strong><span class="en-term font-normal italic"> (All Game Mode)</span> остаются доступными только профили <em>Широкий экран</em> и <em>Режим sPX</em>.</p>
                 </td>
               </tr>
               <tr>
@@ -3073,7 +3073,7 @@
                       <strong>DDC/CI</strong>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> должно стоять <strong>Вкл</strong> (нужно, чтобы Windows 11 считывала цветовой паспорт EDID монитора для корректной работы ACM и программного управления).
                     </li>
                     <li>
-                      <strong>Диапазон вывода</strong><span class="en-term font-normal italic"> (Quantization Range)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> можно оставить <strong>Авто</strong> (в 99% случаев корректно подхватывает полный диапазон 0–255 с видеокарты и не создает конфликтов при подключении других устройств по HDMI), а можно, на усмотрение пользователя, сразу выставить <strong>RGB Полный (0~255)</strong>, чтобы исключить ошибки вообще.
+                      <strong>Диапазон вывода</strong><span class="en-term font-normal italic"> (Quantization Range)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> можно оставить <strong>Авто</strong><span class="en-term font-normal italic"> (Auto)</span> (в 99% случаев корректно подхватывает полный диапазон 0~255 с видеокарты и не создает конфликтов при подключении других устройств по HDMI), а можно, на усмотрение пользователя, сразу выставить <strong>Полный RGB (0~255)</strong><span class="en-term font-normal italic"> (RGB Full (0~255))</span>, чтобы исключить ошибки вообще.
                     </li>
                   </ul>
                 </li>
@@ -3118,7 +3118,7 @@
               </p>
               <ul class="list-disc pl-5 space-y-1.5">
                 <li>
-                  <strong>Раздел 1. T.I.</strong> и <strong>Раздел 4. Game+ → Игровые функции</strong><span class="en-term font-normal italic"> (Game Aid)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> все пункты (<strong>AI Игровой прицел</strong>, <strong>Ночной режим</strong>, <strong>Режим лупы</strong>, <strong>Визуальный режим Орлиный глаз</strong>, <strong>Частота обновления</strong>, <strong>Таймер прямого отсчёта</strong>, <strong>Таймер обратного отсчёта</strong>, <strong>Выравнивание дисплеев</strong>) должны быть в положении <strong>Выкл</strong>.
+                  <strong>Раздел 1. T.I.</strong> и <strong>Раздел 4. Game+ → Игровые функции</strong><span class="en-term font-normal italic"> (Game Aid)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> все пункты (<strong>Прицел</strong> / <strong>AI Игровой прицел</strong>, <strong>Ночной режим</strong>, <strong>Режим лупы</strong> / <strong>Увеличение «Орлиный глаз»</strong>, <strong>Визуальный режим «Орлиный глаз»</strong>, <strong>Частота обновления</strong>, <strong>Секундомер</strong>, <strong>Игровое время</strong>, <strong>Помощь в выравнивании</strong>) должны быть в положении <strong>Выкл</strong>.
                 </li>
                 <li>
                   <strong>Раздел 5. RGB-подсветка</strong><span class="en-term font-normal italic"> (Game Illumination)</span> — <strong>Подсветка</strong><span class="en-term font-normal italic"> (Game Illumination)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Изменить</code> на <strong>Выкл</strong> (если раздражает подсветка и/или если вы привыкли работать в полумраке: декоративные диоды сзади могут давать паразитную засветку на стены и сбивать восприятие цвета при работе с графикой).
@@ -3139,7 +3139,7 @@
               </p>
               <ul class="list-disc pl-5 space-y-1.5">
                 <li>
-                  <strong>Киберспортивный режим</strong><span class="en-term font-normal italic"> (All Game Mode)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> должно стоять <strong>Широкий (обычный)</strong><span class="en-term font-normal italic"> (Wide)</span> (используется вся площадь матрицы <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">2560×1440</code> без обрезки под 25&quot; или <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">1920×1080</code>).
+                  <strong>Киберспортивный режим</strong><span class="en-term font-normal italic"> (All Game Mode)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> должно стоять <strong>Широкий экран</strong><span class="en-term font-normal italic"> (Wide Screen)</span> (используется вся площадь матрицы <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">2560×1440</code> без обрезки под 25&quot; или <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">1920×1080</code>).
                 </li>
                 <li>
                   <strong>HDR</strong>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> должно стоять <strong>Выкл</strong> (включается только перед запуском HDR-игр и фильмов).
@@ -3157,13 +3157,13 @@
                   Подраздел <strong>Улучш. изображения</strong><span class="en-term font-normal italic"> (Picture Enhancement)</span>:
                   <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
                     <li>
-                      <strong class="text-slate-800 dark:text-slate-200">Усиление цвета</strong><span class="en-term font-normal italic"> (Color Enhancement)</span>, <strong class="text-slate-800 dark:text-slate-200">Усиление контраста</strong><span class="en-term font-normal italic"> (Contrast Enhancement)</span>, <strong class="text-slate-800 dark:text-slate-200">Ночной режим</strong><span class="en-term font-normal italic"> (Night Vision Mode)</span>, <strong class="text-slate-800 dark:text-slate-200">Суперразрешение</strong><span class="en-term font-normal italic"> (Super Resolution)</span> — <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> всё <strong>Выкл</strong>, <strong class="text-slate-800 dark:text-slate-200">Баланс теней</strong><span class="en-term font-normal italic"> (Shadow Balance)</span> — <strong>50</strong>.
+                      <strong class="text-slate-800 dark:text-slate-200">Усиление цветов</strong><span class="en-term font-normal italic"> (Color Enhancement)</span>, <strong class="text-slate-800 dark:text-slate-200">Усиление контрастности</strong><span class="en-term font-normal italic"> (CR Enhancement)</span>, <strong class="text-slate-800 dark:text-slate-200">Режим ночного видения</strong><span class="en-term font-normal italic"> (Night Vision Mode)</span>, <strong class="text-slate-800 dark:text-slate-200">Сверхразрешение</strong><span class="en-term font-normal italic"> (Super Resolution)</span> — <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> всё <strong>Выкл</strong>, <strong class="text-slate-800 dark:text-slate-200">Баланс тёмных областей</strong><span class="en-term font-normal italic"> (Shadow Balance)</span> — <strong>50</strong>.
                     </li>
                     <li>
-                      <strong class="text-slate-800 dark:text-slate-200">Динамический OD</strong><span class="en-term font-normal italic"> (Dynamic OD)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Изменить</code> на <strong>Уровень 2</strong> или <strong>Уровень 3</strong> (убирает смазывание текста при прокрутке и шлейфы без артефактов переразгона).
+                      <strong class="text-slate-800 dark:text-slate-200">Overdrive</strong><span class="en-term font-normal italic"> (Dynamic OD)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Изменить</code> на <strong>Уровень 2</strong> или <strong>Уровень 3</strong> (убирает смазывание текста при прокрутке и шлейфы без артефактов переразгона).
                     </li>
                     <li>
-                      <strong class="text-slate-800 dark:text-slate-200">Оверклокинг</strong><span class="en-term font-normal italic"> (Overclock)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> должно стоять <strong>Выкл</strong> (для работы на нативных <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">320Гц</code>: разгон до <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">345Гц</code> уменьшает время кадра всего на 0,23 мс и визуально неразличим, при этом замеры отклика матрицы в оверклокинге формально чуть хуже).
+                      <strong class="text-slate-800 dark:text-slate-200">Разгон</strong><span class="en-term font-normal italic"> (Over Clock)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> должно стоять <strong>Выкл</strong> (для работы на нативных <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">320Гц</code>: разгон до <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">345Гц</code> уменьшает время кадра всего на 0,23 мс и визуально неразличим, при этом замеры отклика матрицы в разгоне формально чуть хуже).
                     </li>
                   </ul>
                 </li>
@@ -3180,7 +3180,7 @@
               </p>
               <ul class="list-disc pl-5 space-y-2">
                 <li>
-                  <strong>Раздел 2. Режим изобр</strong><span class="en-term font-normal italic"> (Picture Mode)</span>: выбрать <strong>Стандартный</strong><span class="en-term font-normal italic"> (Standard Mode)</span> → внутри подтвердить <strong>Пользовательский</strong><span class="en-term font-normal italic"> (Customize)</span> (оставляет открытым полный цветовой охват матрицы для корректной работы функции ACM в Windows 11 и сохраняет ваши правки отдельно от заводских пресетов). Если используете Windows 10 или не включали ACM — выберите <strong>Режим sRGB</strong><span class="en-term font-normal italic"> (sRGB Mode)</span>.
+                  <strong>Раздел 2. Режим изобр.</strong><span class="en-term font-normal italic"> (Picture Mode)</span>: выбрать <strong>Стандартный</strong><span class="en-term font-normal italic"> (Standard Mode)</span> → внутри подтвердить <strong>Пользовательский</strong><span class="en-term font-normal italic"> (Customize)</span> (оставляет открытым полный цветовой охват матрицы для корректной работы функции ACM в Windows 11 и сохраняет ваши правки отдельно от заводских пресетов). Если используете Windows 10 или не включали ACM — выберите <strong>Режим sRGB</strong><span class="en-term font-normal italic"> (sRGB Mode)</span>.
                 </li>
                 <li>
                   <strong>Раздел 3. Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>:
@@ -3227,7 +3227,7 @@
                   Нажмите <kbd class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Win + Alt + B</kbd> в Windows 11, чтобы включить системный HDR (в меню монитора <em>Раздел 4. Game+ → HDR</em> автоматически переключится в <strong>HDR Авто</strong>, а <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> активируется принудительно).
                 </li>
                 <li>
-                  Нажмите горячую кнопку <strong>Локал. затемн.</strong> на нижней грани монитора и при необходимости выберите режим <strong>Высокий</strong> или <strong>Сильный-плавный</strong> (уровень <em>Выкл</em> в HDR заблокирован) — для максимальной пиковой яркости около 1000 нит лучше подходит <strong>Высокий</strong>.
+                  Нажмите горячую кнопку <strong>Локал. затемн.</strong> на нижней грани монитора и при необходимости выберите режим <strong>Высокий</strong> или <strong>Высокий-сглаженный</strong> (уровень <em>Выкл</em> в HDR заблокирован) — для максимальной пиковой яркости около 1000 нит лучше подходит <strong>Высокий</strong>.
                 </li>
                 <li>
                   Запустите скачанную из Microsoft Store утилиту <em>Windows HDR Calibration</em>, пройдите 4 шага настройки (уровень чёрного → пиковая яркость на малом окне → пиковая яркость на всём экране → насыщенность цветов) и сохраните созданный профиль.
@@ -3244,7 +3244,7 @@
                 2.6. Быстрое переключение между задачами
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                Для смены сценариев не нужно заходить в главное меню — достаточно двух назначенных горячих клавиш на нижней грани корпуса (<strong>Настр. кл. 1</strong> и <strong>Настр. кл. 2</strong>):
+                Для смены сценариев не нужно заходить в главное меню — достаточно двух назначенных горячих клавиш на нижней грани корпуса (<strong>Настр. кл. 1</strong><span class="en-term font-normal italic"> (Hotkey1 Setting)</span> и <strong>Настр. кл. 2</strong><span class="en-term font-normal italic"> (Hotkey2 Setting)</span>):
               </p>
               <ul class="list-disc pl-5 space-y-1.5">
                 <li>
@@ -3257,7 +3257,7 @@
                   <strong>Игры или фильмы при ярком дневном/комнатном свете:</strong> включаете <strong>Локал. затемн.</strong> (<strong>Высокий</strong>) и поднимаете <strong>Яркость</strong> до <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">90–100</code>.
                 </li>
                 <li>
-                  <strong>Игры или фильмы с поддержкой HDR:</strong> нажимаете <kbd class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Win + Alt + B</kbd> в Windows (и перед запуском игры при необходимости переключаете частоту обновления на <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">320Гц</code>), а на мониторе выставляете <strong>Локал. затемн.</strong> (<strong>Высокий</strong> или <strong>Сильный-плавный</strong>) — яркость в режиме HDR регулируется автоматически.
+                  <strong>Игры или фильмы с поддержкой HDR:</strong> нажимаете <kbd class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Win + Alt + B</kbd> в Windows (и перед запуском игры при необходимости переключаете частоту обновления на <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">320Гц</code>), а на мониторе выставляете <strong>Локал. затемн.</strong> (<strong>Высокий</strong> или <strong>Высокий-сглаженный</strong>) — яркость в режиме HDR регулируется автоматически.
                 </li>
               </ul>
             </div>
@@ -3287,7 +3287,7 @@
               </p>
               <ul class="list-disc pl-5 space-y-1.5">
                 <li>
-                  <strong>Для работы с широким охватом и в системах с автокоррекцией цвета</strong> <em>(например, Windows 11 с включённым ACM, macOS, либо профессиональные программы вроде Photoshop и видеоредакторов)</em>: выберите <strong>Режим изобр → Стандартный</strong><span class="en-term font-normal italic"> (Picture Mode → Standard Mode)</span>. Он нейтрально откалиброван из коробки и оставляет доступ ко всему нативному охвату матрицы.
+                  <strong>Для работы с широким охватом и в системах с автокоррекцией цвета</strong> <em>(например, Windows 11 с включённым ACM, macOS, либо профессиональные программы вроде Photoshop и видеоредакторов)</em>: выберите <strong>Режим изобр. → Стандартный</strong><span class="en-term font-normal italic"> (Picture Mode → Standard Mode)</span>. Он нейтрально откалиброван из коробки и оставляет доступ ко всему нативному охвату матрицы.
                 </li>
                 <li>
                   <strong>Для точного цвета без перенасыщения в любых играх и программах</strong> <em>(Windows 10, Windows 11 без ACM, игровые консоли)</em>: включите встроенную аппаратную эмуляцию нужного пространства — <strong>Режим sRGB</strong><span class="en-term font-normal italic"> (sRGB Mode)</span> или <strong>Режим DCI-P3</strong><span class="en-term font-normal italic"> (DCI-P3 Mode)</span>. По замерам Джуна заводская калибровка этих режимов выполнена на высоком уровне и не требует ручной правки.
@@ -3301,7 +3301,7 @@
             <!-- Блок 3.2: Обязательная очистка профилей от программных «улучшайзеров» -->
             <div class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
               <h3 class="font-bold text-slate-900 dark:text-white">
-                3.2. Обязательная очистка профилей от программных «улучшайзеров»
+                3.2. Обязательная очистка профилей от программных <em>«улучшайзеров»</em>
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                 При настройке любого профиля (особенно игровых пресетов вроде <em>FPS</em> или <em>RTS/RPG</em>):
@@ -3311,7 +3311,7 @@
                   В разделе <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span> проверьте базовые значения: <strong>Гамма</strong><span class="en-term font-normal italic"> (Gamma)</span> = <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">2.2</code> и <strong>Контраст</strong><span class="en-term font-normal italic"> (Contrast)</span> = <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50</code>.
                 </li>
                 <li>
-                  В разделе <strong>Game+ → Улучш. изображения</strong><span class="en-term font-normal italic"> (Picture Enhancement)</span> отключите программные фильтры (<strong>Усиление цвета</strong>, <strong>Усиление контраста</strong>, <strong>Суперразрешение</strong> и др.), чтобы не искажать оттенки и градиенты.
+                  В разделе <strong>Game+ → Улучш. изображения</strong><span class="en-term font-normal italic"> (Picture Enhancement)</span> отключите программные фильтры (<strong>Усиление цветов</strong>, <strong>Усиление контрастности</strong>, <strong>Сверхразрешение</strong> и др.), чтобы не искажать оттенки и градиенты.
                 </li>
               </ul>
             </div>
@@ -3326,7 +3326,7 @@
                   <strong>Цветовая температура</strong> (<strong>Настр.Изобр → Цвет. темп.</strong><span class="en-term font-normal italic"> (Color Temperature)</span>): хорошо настроены все варианты, кроме <strong>Холодный</strong><span class="en-term font-normal italic"> (Cool)</span> — он сильно уводит картинку в синеву и заметно снижает контраст:
                   <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
                     <li>
-                      <strong class="text-slate-800 dark:text-slate-200">Тёплый</strong><span class="en-term font-normal italic"> (Warm)</span> (по умолчанию) — даёт чистый «белоснежный» белый (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">~8000 K</code>) для повседневной работы.
+                      <strong class="text-slate-800 dark:text-slate-200">Тёплый</strong><span class="en-term font-normal italic"> (Warm)</span> (по умолчанию) — даёт чистый <em>«белоснежный»</em> белый (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">~8000 K</code>) для повседневной работы.
                     </li>
                     <li>
                       <strong class="text-slate-800 dark:text-slate-200">Пользовательский 1~3</strong><span class="en-term font-normal italic"> (User 1~3)</span> — три одинаковых слота для ручной настройки RGB (из коробки во всех выставлены нейтральные <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50/50/50</code>, близкие к эталону <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">D65 ~6800 K</code> и дающие чуть выше контраст). Для точного попадания в D65 достаточно в любом из слотов снизить синий канал <strong>B</strong> на 1 пункт (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50/50/49</code>).
@@ -3348,14 +3348,14 @@
                 3.4. Локал. затемн.<span class="en-term font-normal italic"> (Localdimming)</span> для работы и игр
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                Профили в <strong>Режим изобр</strong><span class="en-term font-normal italic"> (Picture Mode)</span> запоминают состояние многозонной подсветки Mini LED и уровень яркости. Удобнее всего настроить один из двух вариантов:
+                Профили в <strong>Режим изобр.</strong><span class="en-term font-normal italic"> (Picture Mode)</span> запоминают состояние Mini LED подсветки и уровень яркости. Удобнее всего настроить один из двух вариантов:
               </p>
               <ul class="list-disc pl-5 space-y-1.5">
                 <li>
-                  <strong>Вариант А (два настроенных профиля):</strong> например, <strong>Стандартный</strong><span class="en-term font-normal italic"> (Standard Mode)</span> (или <strong>Режим RTS/RPG</strong><span class="en-term font-normal italic"> (RTS/RPG Mode)</span>) — для графики, текста и браузера с <strong>Локал. затемн.</strong> = <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Выкл</code> (чтобы избежать постеризации и «съедания» самых светлых оттенков на мелких элементах интерфейса и иконках) и низкой яркостью; <strong>Режим FPS</strong><span class="en-term font-normal italic"> (FPS Mode)</span> — для игр с <strong>Локал. затемн.</strong> = <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Средний / Высокий / Сильный-плавный</code> (подавляет IPS-glow и засветы) и повышенной яркостью. В обоих пресетах предварительно отключите фильтры в <strong>Улучш. изображения</strong><span class="en-term font-normal italic"> (Picture Enhancement)</span>.
+                  <strong>Вариант А (два настроенных профиля):</strong> например, <strong>Стандартный</strong><span class="en-term font-normal italic"> (Standard Mode)</span> или <strong>Режим RTS/RPG</strong><span class="en-term font-normal italic"> (RTS/RPG Mode)</span> — для графики, текста и браузера с выключенным <strong>Локальным затемнением</strong>, чтобы избежать низкой яркости и постеризации с потерей наиболее светлых тонов на мелких элементах интерфейса или иконках; <strong>Режим FPS</strong><span class="en-term font-normal italic"> (FPS Mode)</span> — для игр с повышенной яркостью и включённым <strong>Локальным затемнением</strong> (<em>Средний</em>, <em>Высокий</em> или <em>Высокий-сглаженный</em> — последний лучше всего подавляет<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">glow-эффект</code>IPS матрицы и засветы). В обоих пресетах предварительно отключите фильтры в <strong>Улучш. изображения</strong><span class="en-term font-normal italic"> (Picture Enhancement)</span>.
                 </li>
                 <li>
-                  <strong>Вариант Б (быстрая кнопка):</strong> назначить на <strong>Настр. кл. 1</strong> или <strong>Настр. кл. 2</strong> в разделе <strong>Сист. Настройки</strong><span class="en-term font-normal italic"> (System Settings)</span> вызов <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> либо быстрое переключение <strong>Режима изобр</strong><span class="en-term font-normal italic"> (Picture Mode)</span> (чтобы в один клик менять сразу и подсветку, и яркость).
+                  <strong>Вариант Б (быстрые кнопки):</strong> назначить на <strong>Настр. кл. 1</strong><span class="en-term font-normal italic"> (Hotkey1 Setting)</span> и <strong>Настр. кл. 2</strong><span class="en-term font-normal italic"> (Hotkey2 Setting)</span> в разделе <strong>Сист. Настройки</strong><span class="en-term font-normal italic"> (System Settings)</span> вызов <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> — для прямого управления Mini-LED подсветкой, и <strong>Режим изобр.</strong><span class="en-term font-normal italic"> (Picture Mode)</span> — для оперативного переключения профилей с заранее настроенными подсветкой и яркостью.
                 </li>
               </ul>
             </div>
@@ -3370,16 +3370,16 @@
                   <strong>Адаптивная синхронизация:</strong> в <strong>Game+ → Adaptive-Sync</strong> должно быть <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Вкл</code> для работы G-SYNC / FreeSync / VRR (на ПК или игровой консоли).
                 </li>
                 <li>
-                  <strong>Порты и цвет:</strong> в <strong>Настр.Вв/Выв</strong><span class="en-term font-normal italic"> (I/O Settings)</span> держите <strong>DSC</strong> = <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Вкл</code> (необходимо для передачи 320Гц и 10 бит цвета по DisplayPort 1.4), а <strong>Диапазон вывода</strong><span class="en-term font-normal italic"> (Quantization Range)</span> — <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Авто</code> или <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">RGB Полный (0~255)</code>.
+                  <strong>Порты и цвет:</strong> в <strong>Настр.Вв/Выв</strong><span class="en-term font-normal italic"> (I/O Settings)</span> держите <strong>DSC</strong> = <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Вкл</code> (необходимо для передачи 320Гц и 10 бит цвета по DisplayPort 1.4), а <strong>Диапазон вывода</strong><span class="en-term font-normal italic"> (Quantization Range)</span> — <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Авто</code> или <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Полный RGB (0~255)</code>.
                 </li>
                 <li>
-                  <strong>Разгон матрицы</strong> (<strong>Game+ → Улучш. изображения → Динамический OD</strong><span class="en-term font-normal italic"> (Picture Enhancement → Dynamic OD)</span>): оптимальный режим по замерам Джуна — <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Уровень 3</code> (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">~5 мс</code> без заметных артефактов); максимальный режим <strong>Максимальная скорость</strong><span class="en-term font-normal italic"> (Top Speed)</span> даёт лёгкие светло-синеватые обратные шлейфы (овершут).
+                  <strong>Разгон матрицы</strong> (<strong>Game+ → Улучш. изображения → Overdrive</strong><span class="en-term font-normal italic"> (Picture Enhancement → Dynamic OD)</span>): оптимальный режим по замерам Джуна — <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Уровень 3</code> (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">~5 мс</code> без заметных артефактов); максимальный режим <strong>Максимальный</strong><span class="en-term font-normal italic"> (Top Speed)</span> даёт лёгкие светло-синеватые обратные шлейфы (овершут).
                 </li>
                 <li>
-                  <strong>Разгон до 345Гц</strong> (<strong>Game+ → Улучш. изображения → Оверклокинг</strong><span class="en-term font-normal italic"> (Picture Enhancement → Overclock)</span>): лучше оставить <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Выкл</code> — визуально разница с 320Гц незаметна, а замеры отклика матрицы на 345Гц формально чуть хуже.
+                  <strong>Разгон до 345Гц</strong> (<strong>Game+ → Улучш. изображения → Разгон</strong><span class="en-term font-normal italic"> (Picture Enhancement → Over Clock)</span>): лучше оставить <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Выкл</code> — визуально разница с 320Гц незаметна, а замеры отклика матрицы на 345Гц формально чуть хуже.
                 </li>
                 <li>
-                  <strong>Коррекция теней в играх:</strong> вместо изменения общей гаммы используйте <strong>Баланс теней</strong><span class="en-term font-normal italic"> (Shadow Balance)</span> в <strong>Game+ → Улучш. изображения</strong><span class="en-term font-normal italic"> (Picture Enhancement)</span> — он позволяет гибко высветлять или затемнять тёмные участки сцены, не нарушая общую тоновую кривую.
+                  <strong>Коррекция теней в играх:</strong> вместо изменения общей гаммы используйте <strong>Баланс тёмных областей</strong><span class="en-term font-normal italic"> (Shadow Balance)</span> в <strong>Game+ → Улучш. изображения</strong><span class="en-term font-normal italic"> (Picture Enhancement)</span> — он позволяет гибко высветлять или затемнять тёмные участки сцены, не нарушая общую тоновую кривую.
                 </li>
                 <li>
                   <strong>Режим HDR:</strong> из коробки работает корректно без дополнительных настроек; пресеты <strong>HDR Авто</strong> и <strong>HDR Кино</strong> дают более тёплый оттенок, а <strong>HDR Игра</strong> — чуть более холодный. При активном HDR регулировка агрессивности <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> остаётся доступной.
@@ -3459,7 +3459,7 @@
           </div>
         </div>
         <p class="text-[11px] text-slate-600 leading-snug">
-          Для сохранения файла выберите «Сохранить как PDF» в окне принтера.
+          Для сохранения файла выберите <strong>Сохранить как PDF</strong> в окне принтера.
         </p>
       </div>
 
@@ -3498,7 +3498,7 @@
       Справочное руководство по использованию OSD меню монитора <strong class="whitespace-nowrap">TITAN ARMY P275MS PLUS+</strong>
     </div>
     <div>
-      Редакция: <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-titan-100 text-titan-800 dark:bg-titan-950/90 dark:text-titan-400 border border-titan-200 dark:border-titan-800/80">от 13 декабря</span> · 2026
+      Редакция: <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-titan-100 text-titan-800 dark:bg-titan-950/90 dark:text-titan-400 border border-titan-200 dark:border-titan-800/80">от 16 декабря</span> · 2026
     </div>
   </footer>
 
