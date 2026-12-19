@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ru" class="dark">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -610,6 +609,7 @@
         <a href="#service-menu" class="toc-item font-medium">Инженерное меню</a>
       </div>
     </nav>
+
 
     <!-- Раздел 0: Управление и индикация -->
     <section id="controls" class="rounded-2xl bg-white dark:bg-carbon-900 border border-slate-200 dark:border-carbon-800 p-5 sm:p-6 shadow-sm space-y-4">
@@ -3442,6 +3442,7 @@
       </div>
     </section>
 
+
     <!-- Сервисный блок: Инженерное меню -->
     <section id="service-menu" aria-labelledby="service-menu-heading" class="rounded-2xl bg-slate-100/85 dark:bg-carbon-900/75 border-2 border-dashed border-slate-300 dark:border-carbon-800 p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between gap-3">
@@ -3499,6 +3500,7 @@
       </div>
     </section>
 
+
     <!-- Плавающий виджет в Режиме чтения (только для десктопа >= 1024px) -->
     <aside aria-label="Панель управления режимом чтения" class="reading-only hidden fixed bottom-4 right-4 z-50 w-[228px] flex-col gap-3 rounded-2xl bg-titan-50/95 backdrop-blur-md border-2 border-titan-600/85 p-3.5 shadow-xl shadow-slate-900/15 no-print">
       <div class="space-y-1.5">
@@ -3542,6 +3544,7 @@
 
   </main>
 
+
   <!-- Подвал -->
   <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-6 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
     <div>
@@ -3559,19 +3562,14 @@
       const htmlEl = document.documentElement;
       const bodyEl = document.body;
 
-      // Элементы управления в шапке
       const toggleThemeBtn = document.getElementById('toggleThemeBtn');
       const themeIcon = document.getElementById('themeIcon');
       const toggleEnTerms = document.getElementById('toggleEnTerms');
       const toggleReadingBtn = document.getElementById('toggleReadingBtn');
       const readingBtnLabel = document.getElementById('readingBtnLabel');
-
-      // Элементы нижней панели Режима чтения
       const readingPrintBtn = document.getElementById('readingPrintBtn');
       const readingSavePdfBtn = document.getElementById('readingSavePdfBtn');
       const readingExitBtn = document.getElementById('readingExitBtn');
-
-      // Инфо-баннер и аккордеон ТТХ
       const infoBanner = document.getElementById('infoBanner');
       const dismissBannerBtn = document.getElementById('dismissBannerBtn');
       const specsSection = document.getElementById('specsSection');
@@ -3616,34 +3614,41 @@
         updateThemeIcon();
       });
 
-      // Переключатель EN-терминов с фиксацией позиции прокрутки
+      // Переключатель EN-терминов с фиксацией позиции прокрутки, насколько это возможно
       toggleEnTerms.addEventListener('change', function () {
+        const scroller = document.scrollingElement || htmlEl;
         const headerEl = document.querySelector('header');
-        const offsetTop = headerEl ? headerEl.getBoundingClientRect().bottom : 0;
-        const candidates = document.querySelectorAll('main article, main section, main tbody tr');
+        const offsetTop = (headerEl ? headerEl.getBoundingClientRect().bottom : 0) + 12;
+        const selectors = ['main article', 'main tbody tr', 'main section'];
 
         let anchor = null;
-        for (let i = 0; i < candidates.length; i++) {
-          const rect = candidates[i].getBoundingClientRect();
-          if (rect.height > 0 && rect.bottom > offsetTop) {
-            anchor = candidates[i];
-            break;
+        for (let s = 0; s < selectors.length && !anchor; s++) {
+          const candidates = document.querySelectorAll(selectors[s]);
+          for (let i = 0; i < candidates.length; i++) {
+            const rect = candidates[i].getBoundingClientRect();
+            if (rect.height > 0 && rect.bottom > offsetTop) {
+              anchor = candidates[i];
+              break;
+            }
           }
         }
 
         const prevTop = anchor ? anchor.getBoundingClientRect().top : 0;
+        const prevScrollBehavior = htmlEl.style.scrollBehavior;
+        htmlEl.style.scrollBehavior = 'auto';
 
         bodyEl.classList.toggle('show-en', toggleEnTerms.checked);
 
         if (anchor) {
           const diff = anchor.getBoundingClientRect().top - prevTop;
           if (Math.abs(diff) > 0.5) {
-            const prevBehavior = htmlEl.style.scrollBehavior;
-            htmlEl.style.scrollBehavior = 'auto';
-            window.scrollBy(0, diff);
-            htmlEl.style.scrollBehavior = prevBehavior;
+            window.scrollTo({ top: scroller.scrollTop + diff, behavior: 'instant' });
           }
         }
+
+        requestAnimationFrame(function () {
+          htmlEl.style.scrollBehavior = prevScrollBehavior;
+        });
       });
 
       // Управление видимостью отдельного блока скачивания PDF-руководства
@@ -3720,8 +3725,7 @@
         });
       });
 
-      // Контроллер сворачивания для дополнительных разделов (Шпаргалка блокировок, Рекомендации)
-      // Если свернуто — скрываются в Режиме чтения и при печати (как блок ТТХ)
+      // Контроллер сворачивания для дополнительных разделов (если свернуто — скрываются при чтении и печати)
       document.querySelectorAll('.collapsible-section-toggle').forEach(function (btn) {
         btn.addEventListener('click', function () {
           if (isReadingMode) return;
@@ -3778,12 +3782,26 @@
       });
 
       // Вход и выход из экранного "Режима чтения"
+      const readingBtnIdleClasses = [
+        'bg-titan-600',
+        'hover:bg-titan-700',
+        'dark:hover:bg-titan-500',
+        'shadow-sm',
+        'shadow-titan-600/20'
+      ];
+      const readingBtnActiveClasses = [
+        'bg-slate-800',
+        'hover:bg-slate-700',
+        'shadow-sm'
+      ];
+
       function enterReadingMode() {
         isReadingMode = true;
         htmlEl.classList.remove('dark');
         bodyEl.classList.add('reading-preview');
         toggleReadingBtn.setAttribute('aria-pressed', 'true');
-        toggleReadingBtn.className = 'inline-flex items-center gap-2 px-3.5 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0';
+        toggleReadingBtn.classList.remove.apply(toggleReadingBtn.classList, readingBtnIdleClasses);
+        toggleReadingBtn.classList.add.apply(toggleReadingBtn.classList, readingBtnActiveClasses);
         readingBtnLabel.textContent = 'Выйти из чтения';
       }
 
@@ -3793,7 +3811,8 @@
         htmlEl.classList.toggle('dark', preferredDark);
         updateThemeIcon();
         toggleReadingBtn.setAttribute('aria-pressed', 'false');
-        toggleReadingBtn.className = 'inline-flex items-center gap-2 px-3.5 h-10 rounded-xl bg-titan-600 hover:bg-titan-700 dark:hover:bg-titan-500 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-titan-600/20 transition cursor-pointer shrink-0';
+        toggleReadingBtn.classList.remove.apply(toggleReadingBtn.classList, readingBtnActiveClasses);
+        toggleReadingBtn.classList.add.apply(toggleReadingBtn.classList, readingBtnIdleClasses);
         readingBtnLabel.textContent = 'Режим чтения';
       }
 
