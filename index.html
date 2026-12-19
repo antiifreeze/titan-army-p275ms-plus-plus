@@ -66,7 +66,6 @@
     html {
       scroll-behavior: smooth;
     }
-
     [id] {
       scroll-margin-top: 9.5rem;
     }
@@ -74,6 +73,12 @@
       [id] {
         scroll-margin-top: 6.5rem;
       }
+    }
+    body {
+      overflow-anchor: none;
+    }
+    .hide {
+      display: none !important;
     }
 
     /* Управление видимостью английских наименований меню */
@@ -87,7 +92,7 @@
       display: none;
     }
 
-    /* Оглавление (Содержание): в покое текст, при hover — аккуратная кнопка */
+    /* Содержание: в покое текст, при hover — аккуратная кнопка */
     .toc-item {
       display: inline-flex;
       align-items: baseline;
@@ -179,7 +184,7 @@
       pointer-events: none;
     }
 
-    /* Скругление бейджей значений: аккуратный прямоугольник как у Примечаний вместо первоначального овала при переносе строк */
+    /* Скругление бейджей значений: аккуратный прямоугольник как у Примечаний вместо первоначального овала */
     .osd-val-badge {
       border-radius: 0.6rem !important;
     }
@@ -458,7 +463,6 @@
     </div>
   </header>
 
-  <!-- Основной контент -->
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
     <!-- 1. Инфо-баннер сразу под шапкой (скрывается кнопкой "Понятно", не отображается в Режиме чтения и при печати) -->
@@ -475,6 +479,7 @@
         Понятно
       </button>
     </div>
+
 
     <!-- 2. Аккордеон технических характеристик и официальных ссылок (если свернуть — не попадёт в Режим чтения и на печать) -->
     <section id="specsSection" aria-labelledby="specs-heading" class="rounded-2xl bg-white dark:bg-carbon-900 border border-slate-200 dark:border-carbon-800 shadow-sm overflow-hidden">
@@ -541,6 +546,34 @@
         </div>
       </div>
     </section>
+
+
+    <!-- Отдельный блок скачивания Quick Start (скрывается локально, в Режиме чтения и на печати; для ручного скрытия добавить класс hide) -->
+    <div id="userManualBlock" class="no-print no-reading rounded-2xl bg-white dark:bg-carbon-900 border border-slate-200 dark:border-carbon-800 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-titan-50 dark:bg-titan-950/60 border border-titan-200 dark:border-titan-800/80 text-titan-700 dark:text-titan-400 shrink-0 mt-0.5" aria-hidden="true">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">
+            Комплектное руководство пользователя монитора (PDF)
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+            Руководство <strong>Quick Start</strong> из комплекта монитора <strong>TITAN ARMY P275MS PLUS+</strong> на русском языке.
+          </p>
+        </div>
+      </div>
+
+      <a href="files/titan_p275ms_plus_plus_monitor_quickstart_manual_rus.pdf" download="TITAN ARMY P275MS PLUS+ Руководство пользователя монитора.pdf" class="self-end sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-titan-600 hover:bg-titan-700 dark:hover:bg-titan-500 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-titan-600/20 transition">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        <span>Скачать PDF</span>
+      </a>
+    </div>
+
 
     <!-- 3. Содержание (компактный нумерованный список в строку с подсветкой при наведении) -->
     <nav id="toc" aria-label="Содержание руководства" class="rounded-2xl bg-white dark:bg-carbon-900 border border-slate-200 dark:border-carbon-800 p-4 sm:p-5 shadow-sm">
@@ -813,16 +846,6 @@
               Увеличивает изображение из центральной области экрана и выводит его в отдельном окне поверх картинки <em>(в разделе <strong>Game+</strong> эта же функция ошибочно переведена как <strong>Увеличение «Орлиный глаз»</strong>)</em>. Позволяет настроить размер окна, масштаб увеличения, положение на экране и параметры отдельного ночного режима для окна лупы.
             </p>
 
-            <!-- Плашка предупреждения с треугольником и восклицательным знаком -->
-            <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
-              <svg class="osd-warn-icon w-[12px] h-[12px] text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                <line x1="12" y1="9" x2="12" y2="13"/>
-                <line x1="12" y1="17" x2="12.01" y2="17"/>
-              </svg>
-              <span><strong>Примечание:</strong> функция недоступна при включённых Adaptive-Sync или HDR.</span>
-            </div>
-
             <!-- УРОВЕНЬ 3: Подпараметры и значения -->
             <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 pl-4 list-disc border-t border-slate-200/70 dark:border-carbon-800 pt-2.5">
               <li>
@@ -849,6 +872,16 @@
                 </ul>
               </li>
             </ul>
+
+            <!-- Плашка предупреждения с треугольником и восклицательным знаком -->
+            <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
+              <svg class="osd-warn-icon w-[12px] h-[12px] text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span><strong>Примечание:</strong> функция недоступна при включённых Adaptive-Sync или HDR.</span>
+            </div>
           </article>
 
           <!-- УРОВЕНЬ 2 — Пункт 1.4: Визуальный режим «Орлиный глаз» -->
@@ -925,20 +958,23 @@
             Управление пресетами <span class="font-normal text-slate-500 dark:text-slate-400">(3-й уровень меню внутри каждого режима)</span>:
           </div>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Внутри каждого пресета изображения хранятся два независимых слота настроек (<strong>По умолчанию</strong><span class="en-term font-normal italic"> (Default)</span> и <strong>Пользовательский</strong><span class="en-term font-normal italic"> (Customize)</span>) и две отдельные команды их сброса.
+            Внутри каждого пресета изображения хранятся два независимых слота настроек (<strong><span class="ru-term">По умолчанию</span><span class="en-term">Default</span></strong> и <strong><span class="ru-term">Пользовательский</span><span class="en-term">Custom</span></strong>) и две отдельные команды их сброса.
           </p>
-          <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1.5 pl-4 list-disc">
+          <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 pl-4 list-disc">
             <li>
-              <strong class="text-slate-800 dark:text-slate-200">По умолчанию</strong><span class="en-term font-normal italic"> (Default)</span>: активирует базовый слот режима с заводской калибровкой под выбранный сценарий (при ручном изменении параметров в этом слоте правки сохраняются прямо в нём).
+              <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">По умолчанию</span><span class="en-term">Default</span></strong><span class="en-term font-normal italic"> (По умолчанию)</span>: активирует базовый слот режима с заводской калибровкой под выбранный сценарий (при ручном изменении параметров в этом слоте правки сохраняются прямо в нём).
             </li>
             <li>
-              <strong class="text-slate-800 dark:text-slate-200">Пользовательский</strong><span class="en-term font-normal italic"> (Customize)</span>: переключает на второй независимый слот на базе этого же режима — удобно для хранения собственных настроек яркости, цвета и локального затемнения (в разделах <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span> и <strong>Game+</strong>), не затрагивая базовый слот.
+              <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Пользовательский</span><span class="en-term">Custom</span></strong><span class="en-term font-normal italic"> (Пользовательский)</span>: переключает на второй независимый слот на базе этого же режима — удобно для хранения собственных настроек яркости, цвета и локального затемнения, не затрагивая базовый слот. Доступно 17 настраиваемых параметров:
+              <div class="mt-1.5">
+                <span class="osd-subval inline-block"><span class="ru-term">Яркость / Контраст / Насыщенность / Оттенок / Цвет. темп. / Гамма / Резкость / Low Blue Light / Усиление цветов / Улучшение CR / Баланс теней / Ночное зрение / Super resolution / Overdrive / Локал. затемн. / Halo Control / DyDs TECH</span><span class="en-term">Brightness / Contrast / Saturation / Hue / Color Temperature / Gamma / Sharpness / Low Blue Light / Color Enhancement / CR Enhancement / Shadow Balance / Night Vision Mode / Super Resolution / Dynamic OD / Localdimming / Halo Control / DyDs TECH</span></span>
+              </div>
             </li>
             <li>
-              <strong class="text-slate-800 dark:text-slate-200">Сброс по умолчанию</strong><span class="en-term font-normal italic"> (Default Reset)</span>: возвращает к заводским значениям базовый подпресет <strong>По умолчанию</strong><span class="en-term font-normal italic"> (Default)</span> для выбранного режима.
+              <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Сбросить По умолчанию</span><span class="en-term">Reset Default</span></strong><span class="en-term font-normal italic"> (Сбросить По умолчанию)</span>: возвращает к заводским значениям базовый подпресет <strong><span class="ru-term">По умолчанию</span><span class="en-term">Default</span></strong> для выбранного режима.
             </li>
             <li>
-              <strong class="text-slate-800 dark:text-slate-200">Пользовательский сброс</strong><span class="en-term font-normal italic"> (Customize Reset)</span>: отменяет все ваши ручные изменения в подпресете <strong>Пользовательский</strong><span class="en-term font-normal italic"> (Customize)</span> выбранного режима, возвращая его к исходным заводским настройкам (не затрагивая другие режимы).
+              <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Сбросить Настроить</span><span class="en-term">Reset Custom</span></strong><span class="en-term font-normal italic"> (Сбросить Настроить)</span>: отменяет все ваши ручные изменения в подпресете <strong><span class="ru-term">Пользовательский</span><span class="en-term">Custom</span></strong> выбранного режима, возвращая его к исходным заводским настройкам (не затрагивая другие режимы).
             </li>
           </ul>
 
@@ -1140,7 +1176,7 @@
     </section>
 
 
-    <!-- Раздел 3: Настр.Изобр (Picture Settings) -->
+    <!-- Раздел 3: Настр. Изобр (Picture Settings) -->
     <section id="section-3" aria-labelledby="section-3-heading" class="rounded-2xl bg-white dark:bg-carbon-900 border border-slate-200 dark:border-carbon-800 shadow-sm overflow-hidden">
       
       <!-- Кликабельный заголовок аккордеона (сворачивается только в светлой/тёмной теме) -->
@@ -1149,7 +1185,7 @@
         <div class="flex items-center gap-2.5">
           <span class="w-1.5 h-6 rounded-full bg-titan-600 shrink-0"></span>
           <h2 id="section-3-heading" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-            <span class="mr-2.5">3.</span>Настр.Изобр<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Picture Settings</span>
+            <span class="mr-2.5">3.</span>Настр. Изобр<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Picture Settings</span>
           </h2>
         </div>
 
@@ -1195,7 +1231,8 @@
                 Яркость<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Brightness</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                0~100 (по умолчанию: 90)
+                <span class="ru-term">0 ... 100 (по умолчанию: 90)</span>
+                <span class="en-term">0 ... 100 (default: 90)</span>
               </span>
             </div>
 
@@ -1220,7 +1257,8 @@
                 Режим яркости<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Brightness Mode</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Стандартный / Выделение
+                <span class="ru-term">Стандарт / Выделение</span>
+                <span class="en-term">Normal / Highlight</span>
               </span>
             </div>
 
@@ -1245,7 +1283,8 @@
                 Контраст<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Contrast</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                0~100 (по умолчанию: 50)
+                <span class="ru-term">0 ... 100 (по умолчанию: 50)</span>
+                <span class="en-term">0 ... 100 (default: 50)</span>
               </span>
             </div>
 
@@ -1270,7 +1309,8 @@
                 DCR <em class="font-normal text-slate-500 dark:text-slate-400">(Dynamic Contrast Ratio)</em>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
@@ -1301,7 +1341,8 @@
                 Датчик освещ.<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Light Sensor</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
@@ -1332,7 +1373,8 @@
                 Low Blue Light <em class="font-normal text-slate-500 dark:text-slate-400">(Фильтр синего света)</em>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                0~100 (по умолчанию: 0)
+                <span class="ru-term">0 ... 100 (по умолчанию: 0, шаг: 25)</span>
+                <span class="en-term">0 ... 100 (default: 0, step: 25)</span>
               </span>
             </div>
 
@@ -1357,7 +1399,8 @@
                 Резкость<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Sharpness</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                0~5 (по умолчанию: 0)
+                <span class="ru-term">0 ... 5 (по умолчанию: 0)</span>
+                <span class="en-term">0 ... 5 (default: 0)</span>
               </span>
             </div>
 
@@ -1382,7 +1425,8 @@
                 Гамма<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Gamma</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                1.8 / 2.0 / 2.2 / 2.4 / 2.6 / S-кривая
+                <span class="ru-term">1.8 / 2.0 / 2.2 / 2.4 / 2.6 / S-кривая</span>
+                <span class="en-term">1.8 / 2.0 / 2.2 / 2.4 / 2.6 / S.curve</span>
               </span>
             </div>
 
@@ -1407,12 +1451,13 @@
                 Формат изобр.<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Aspect Ratio</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Широкоэкранный / 4:3 / 1:1 / 21:9 / Авто (по умолчанию: Широкоэкранный — 16:9)
+                <span class="ru-term">Широкий экран / 4:3 / 1:1 / 21:9 / Авто (по умолчанию: Широкий экран)</span>
+                <span class="en-term">Wide Screen / 4:3 / 1:1 / 21:9 / Auto (default: Wide Screen)</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Задаёт соотношение сторон выводимого на экран изображения.
+              Задаёт соотношение сторон выводимого на экран изображения. Для справки: значение <strong><span class="ru-term">Широкий экран</span><span class="en-term">Wide Screen</span></strong><span class="en-term font-normal italic"> (Широкий экран)</span> равняется соотношению сторон <strong>16:9</strong>.
             </p>
 
             <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
@@ -1432,13 +1477,21 @@
                 Цвет. темп.<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Color Temperature</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Тёплый / Естественный / Холодный / Пользовательский 1~3
+                <span class="ru-term">Теплый / Натуральный / Холодный / Пользователь 1, 2, 3</span>
+                <span class="en-term">Warm / Natural / Cool / User 1, 2, 3</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Регулирует общий цветовой оттенок экрана: в режиме «Тёплый» усиливаются тёплые тона, в режиме «Холодный» — холодные. При выборе пользовательского профиля становится доступна ручная настройка баланса белого по каналам.
+              Регулирует общий цветовой оттенок экрана: в режиме <strong><span class="ru-term">Теплый</span><span class="en-term">Warm</span></strong> усиливаются тёплые тона, в режиме <strong><span class="ru-term">Холодный</span><span class="en-term">Cool</span></strong> — холодные. При выборе пользовательского профиля становится доступна ручная настройка баланса белого по каналам.
             </p>
+
+            <!-- УРОВЕНЬ 3: Подпараметры -->
+            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1.5 pl-4 list-disc border-t border-slate-200/70 dark:border-carbon-800 pt-2.5">
+              <li>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Пользователь 1, 2, 3</span><span class="en-term">User 1, 2, 3</span></strong><span class="en-term font-normal italic"> (Пользователь 1, 2, 3)</span>: ручная регулировка интенсивности каждого из трёх базовых цветов: красный (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">R</span>), зелёный (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">G</span>) и синий (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">B</span>) в диапазоне <span class="font-mono text-xs text-slate-800 dark:text-slate-200">0 ... 100 (по умолчанию: 50)</span>.
+              </li>
+            </ul>
 
             <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
               <svg class="osd-warn-icon w-[12px] h-[12px] text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1448,13 +1501,6 @@
               </svg>
               <span><strong>Примечание:</strong> недоступно при активном HDR.</span>
             </div>
-
-            <!-- УРОВЕНЬ 3: Подпараметры -->
-            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1.5 pl-4 list-disc border-t border-slate-200/70 dark:border-carbon-800 pt-2.5">
-              <li>
-                <strong class="text-slate-800 dark:text-slate-200">Пользовательский 1~3</strong><span class="en-term font-normal italic"> (User 1~3)</span>: ручная регулировка интенсивности каждого из трёх базовых цветов (<span class="font-mono text-xs text-slate-800 dark:text-slate-200">R / G / B</span>) в диапазоне <span class="font-mono text-xs text-slate-800 dark:text-slate-200">0~100</span>.
-              </li>
-            </ul>
           </article>
 
           <!-- УРОВЕНЬ 2 — Пункт 3.11: Оттенок -->
@@ -1464,12 +1510,13 @@
                 Оттенок<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Hue</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                R / G / B / C / M / Y — 0~100 (по умолчанию: 50)
+                <span class="ru-term">R / G / B / C / M / Y — 0 ... 100 (по умолчанию: 50)</span>
+                <span class="en-term">R / G / B / C / M / Y — 0 ... 100 (default: 50)</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Позволяет вручную настраивать цветовой оттенок по шести независимым осям: красный (<span class="font-mono text-xs">R</span>), зелёный (<span class="font-mono text-xs">G</span>), синий (<span class="font-mono text-xs">B</span>), голубой/циан (<span class="font-mono text-xs">C</span>), пурпурный (<span class="font-mono text-xs">M</span>) и жёлтый (<span class="font-mono text-xs">Y</span>).
+              Позволяет вручную настраивать цветовой оттенок по шести независимым осям: красный (<span class="font-mono text-xs">R</span>), зелёный (<span class="font-mono text-xs">G</span>), синий (<span class="font-mono text-xs">B</span>), циан (<span class="font-mono text-xs">C</span>), маджента (<span class="font-mono text-xs">M</span>) и жёлтый (<span class="font-mono text-xs">Y</span>).
             </p>
 
             <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
@@ -1489,12 +1536,13 @@
                 Насыщенность<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Saturation</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                R / G / B / C / M / Y — 0~100 (по умолчанию: 50)
+                <span class="ru-term">R / G / B / C / M / Y — 0 ... 100 (по умолчанию: 50)</span>
+                <span class="en-term">R / G / B / C / M / Y — 0 ... 100 (default: 50)</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Позволяет вручную регулировать насыщенность цвета по шести независимым осям: красный (<span class="font-mono text-xs">R</span>), зелёный (<span class="font-mono text-xs">G</span>), синий (<span class="font-mono text-xs">B</span>), голубой/циан (<span class="font-mono text-xs">C</span>), пурпурный (<span class="font-mono text-xs">M</span>) и жёлтый (<span class="font-mono text-xs">Y</span>).
+              Позволяет вручную регулировать насыщенность цвета по шести независимым осям: красный (<span class="font-mono text-xs">R</span>), зелёный (<span class="font-mono text-xs">G</span>), синий (<span class="font-mono text-xs">B</span>), циан (<span class="font-mono text-xs">C</span>), маджента (<span class="font-mono text-xs">M</span>) и жёлтый (<span class="font-mono text-xs">Y</span>).
             </p>
 
             <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
@@ -1514,7 +1562,8 @@
                 Напоминание о защите зрения<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Eyeshield Remind</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / 30 мин ~ 4 часа (шаг: 30 мин)
+                <span class="ru-term">Выкл / 30 мин ... 4 часа (шаг: 30 мин)</span>
+                <span class="en-term">Off / 30 min ... 4 hours (step: 30 min)</span>
               </span>
             </div>
 
@@ -1539,12 +1588,13 @@
                 Сброс настроек<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> Reset Picture Settings</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                Выкл / Вкл
+                <span class="ru-term">Выкл / Вкл</span>
+                <span class="en-term">Off / On</span>
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Сбрасывает все параметры раздела <strong>Настройки изображения</strong> к заводским значениям по умолчанию.
+              Сбрасывает все параметры раздела <strong><span class="ru-term">Настр. Изобр</span><span class="en-term">Picture Settings</span></strong> к заводским значениям по умолчанию.
             </p>
 
             <div class="osd-warn-note inline-flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 rounded-lg">
@@ -1666,7 +1716,7 @@
                 <strong>Примечание:</strong>
                 <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
                   <li>для работы функции необходимо включить HDR как в меню монитора, так и в настройках подключённого источника сигнала (Windows / консоль);</li>
-                  <li>при включении HDR становятся недоступными: <strong>DyDs TECH</strong>, <strong>Усиление цветов</strong><span class="en-term font-normal italic"> (Color Enhancement)</span>, <strong>Усиление контрастности</strong><span class="en-term font-normal italic"> (CR Enhancement)</span>, <strong>Баланс тёмных областей</strong><span class="en-term font-normal italic"> (Shadow Balance)</span>, <strong>Режим ночного видения</strong><span class="en-term font-normal italic"> (Night Vision Mode)</span>, <strong>Режим лупы</strong> <em>(в этом разделе — <strong>Увеличение «Орлиный глаз»</strong>)</em><span class="en-term font-normal italic"> (Magnifier Mode)</span>, <strong>Визуальный режим «Орлиный глаз»</strong><span class="en-term font-normal italic"> (Hawk-eye Vision)</span>, весь раздел <strong>Режим изобр.</strong><span class="en-term font-normal italic"> (Picture Mode)</span>, все пункты <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>, кроме напоминания о защите зрения, а также <strong>Диапазон вывода</strong><span class="en-term font-normal italic"> (Quantization Range)</span> в разделе <strong>Настр.Вв/Выв</strong><span class="en-term font-normal italic"> (I/O Settings)</span>.</li>
+                  <li>при включении HDR становятся недоступными: <strong>DyDs TECH</strong>, <strong>Усиление цветов</strong><span class="en-term font-normal italic"> (Color Enhancement)</span>, <strong>Усиление контрастности</strong><span class="en-term font-normal italic"> (CR Enhancement)</span>, <strong>Баланс тёмных областей</strong><span class="en-term font-normal italic"> (Shadow Balance)</span>, <strong>Режим ночного видения</strong><span class="en-term font-normal italic"> (Night Vision Mode)</span>, <strong>Режим лупы</strong> <em>(в этом разделе — <strong>Увеличение «Орлиный глаз»</strong>)</em><span class="en-term font-normal italic"> (Magnifier Mode)</span>, <strong>Визуальный режим «Орлиный глаз»</strong><span class="en-term font-normal italic"> (Hawk-eye Vision)</span>, весь раздел <strong>Режим изобр.</strong><span class="en-term font-normal italic"> (Picture Mode)</span>, все пункты <strong>Настр. Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>, кроме напоминания о защите зрения, а также <strong>Диапазон вывода</strong><span class="en-term font-normal italic"> (Quantization Range)</span> в разделе <strong>Настр.Вв/Выв</strong><span class="en-term font-normal italic"> (I/O Settings)</span>.</li>
                 </ul>
               </div>
             </div>
@@ -1694,7 +1744,7 @@
                 <line x1="12" y1="9" x2="12" y2="13"/>
                 <line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
-              <span><strong>Примечание:</strong> при включении Adaptive-Sync блокируются <strong>Режим лупы</strong> <em>(в этом разделе — <strong>Увеличение «Орлиный глаз»</strong>)</em><span class="en-term font-normal italic"> (Magnifier Mode)</span>, <strong>Визуальный режим «Орлиный глаз»</strong><span class="en-term font-normal italic"> (Hawk-eye Vision)</span>, <strong>Формат изобр.</strong><span class="en-term font-normal italic"> (Aspect Ratio)</span> (в разделе <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>), меню <strong>Многооконного режима (PIP/PBP)</strong>, а в <strong>Киберспортивном режиме</strong><span class="en-term font-normal italic"> (All Game Mode)</span> остаются доступными только <strong>Широкий экран</strong><span class="en-term font-normal italic"> (Wide Screen)</span> и <strong>Режим sPX</strong><span class="en-term font-normal italic"> (sPX Mode)</span>.</span>
+              <span><strong>Примечание:</strong> при включении Adaptive-Sync блокируются <strong>Режим лупы</strong> <em>(в этом разделе — <strong>Увеличение «Орлиный глаз»</strong>)</em><span class="en-term font-normal italic"> (Magnifier Mode)</span>, <strong>Визуальный режим «Орлиный глаз»</strong><span class="en-term font-normal italic"> (Hawk-eye Vision)</span>, <strong>Формат изобр.</strong><span class="en-term font-normal italic"> (Aspect Ratio)</span> (в разделе <strong>Настр. Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>), меню <strong>Многооконного режима (PIP/PBP)</strong>, а в <strong>Киберспортивном режиме</strong><span class="en-term font-normal italic"> (All Game Mode)</span> остаются доступными только <strong>Широкий экран</strong><span class="en-term font-normal italic"> (Wide Screen)</span> и <strong>Режим sPX</strong><span class="en-term font-normal italic"> (sPX Mode)</span>.</span>
             </div>
           </article>
 
@@ -1772,7 +1822,7 @@
             <!-- УРОВЕНЬ 3: Подпараметры и значения -->
             <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 pl-4 list-disc border-t border-slate-200/70 dark:border-carbon-800 pt-2.5">
               <li>
-                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Усиление цветов</span><span class="en-term">Color Enhancement</span></strong><span class="en-term font-normal italic"> (Усиление цветов)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Уровень 1 ... Уровень 5</span><span class="en-term">Off / Level 1 ... Level 5</span></span> — повышает общую насыщенность цветов изображения по 5-ступенчатой шкале. <em>Ограничение: недоступно при активном HDR.</em>
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Усиление цветов</span><span class="en-term">Color Enhancement</span></strong><span class="en-term font-normal italic"> (Усиление цветов)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Уровень 1 ... Уровень 10</span><span class="en-term">Off / Level 1 ... Level 10</span></span> — повышает общую насыщенность цветов изображения по 10-ступенчатой шкале. <em>Ограничение: недоступно при активном HDR.</em>
               </li>
               <li>
                 <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Усиление контрастности</span><span class="en-term">CR Enhancement</span></strong><span class="en-term font-normal italic"> (Усиление контрастности)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Уровень 1 ... Уровень 5</span><span class="en-term">Off / Level 1 ... Level 5</span></span> — усиливает общий контраст изображения по 5-ступенчатой шкале. <em>Ограничение: недоступно при активном HDR.</em>
@@ -1787,7 +1837,7 @@
                 <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Сверхразрешение</span><span class="en-term">Super Resolution</span></strong><span class="en-term font-normal italic"> (Сверхразрешение)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Уровень 1 ... Уровень 5</span><span class="en-term">Off / Level 1 ... Level 5</span></span> — повышает контурную чёткость и визуальную детализацию изображения.
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Overdrive</span><span class="en-term">Dynamic OD</span></strong><span class="en-term font-normal italic"> (Overdrive)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Уровень 1 / Уровень 2 / Уровень 3 / Максимальный</span><span class="en-term">Off / Level 1 / Level 2 / Level 3 / Top Speed</span></span> — регулирует разгон времени отклика матрицы (Overdrive) для уменьшения шлейфов за движущимися объектами. В зависимости от текущей частоты обновления и выбранного уровня OD могут появляться артефакты разгона (обратные шлейфы / двоение).
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Overdrive</span><span class="en-term">Dynamic OD</span></strong><span class="en-term font-normal italic"> (Overdrive)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Уровень 1 / Уровень 2 / Уровень 3 / Максимальный</span><span class="en-term">Off / Level 1 / Level 2 / Level 3 / Topspeed</span></span> — регулирует разгон времени отклика матрицы (Overdrive) для уменьшения шлейфов за движущимися объектами. В зависимости от текущей частоты обновления и выбранного уровня OD могут появляться артефакты разгона (обратные шлейфы / двоение).
               </li>
               <li>
                 <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Разгон</span><span class="en-term">Over Clock</span></strong><span class="en-term font-normal italic"> (Разгон)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Вкл</span><span class="en-term">Off / On</span></span> — повышает максимальную частоту обновления монитора со штатных 320Гц до 345Гц.
@@ -2762,7 +2812,7 @@
                   Overdrive <em class="font-normal text-slate-500 dark:text-slate-400">(Dynamic OD)</em>
                 </td>
                 <td data-label="Описание" class="py-3 text-slate-700 dark:text-slate-300">
-                  Подача повышенного управляющего напряжения на кристаллы матрицы для ускорения их переключения и уменьшения шлейфов в движении. Оптимальный баланс скорости и чистоты картинки даёт <strong>Уровень 3</strong>, тогда как избыточный разгон (<em>Максимальный / Top Speed</em>) вызывает обратный эффект — светлые или тёмные контурные ореолы (<em>овершут</em>).
+                  Подача повышенного управляющего напряжения на кристаллы матрицы для ускорения их переключения и уменьшения шлейфов в движении. Оптимальный баланс скорости и чистоты картинки даёт <strong>Уровень 3</strong>, тогда как избыточный разгон (<em>Максимальный / Topspeed</em>) вызывает обратный эффект — светлые или тёмные контурные ореолы (<em>овершут</em>).
                 </td>
               </tr>
               <tr>
@@ -2857,7 +2907,7 @@
                 </td>
                 <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300 space-y-1">
                   <p>Весь раздел <strong>Режим изображения</strong><span class="en-term font-normal italic"> (Picture Mode)</span>.</p>
-                  <p>Все пункты раздела <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>, кроме <em>Напоминания о защите зрения</em>.</p>
+                  <p>Все пункты раздела <strong>Настр. Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>, кроме <em>Напоминания о защите зрения</em>.</p>
                   <p>В разделе <strong>Game+</strong> — <strong>DyDs TECH</strong>, <strong>Усиление цветов</strong>, <strong>Усиление контрастности</strong>, <strong>Баланс тёмных областей</strong>, <strong>Режим ночного видения</strong>, <strong>Режим лупы</strong> и <strong>Визуальный режим «Орлиный глаз»</strong>, а <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> включается принудительно (нельзя выбрать <em>Выкл</em>).</p>
                   <p>В разделе <strong>Настр.Вв/Выв</strong> — <strong>Диапазон вывода</strong>.</p>
                 </td>
@@ -2867,7 +2917,7 @@
                   Adaptive-Sync
                 </td>
                 <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300 space-y-1">
-                  <p><strong>Режим лупы</strong>, <strong>Визуальный режим «Орлиный глаз»</strong> и <strong>Формат изобр.</strong> (в разделе <em>Настр.Изобр</em>).</p>
+                  <p><strong>Режим лупы</strong>, <strong>Визуальный режим «Орлиный глаз»</strong> и <strong>Формат изобр.</strong> (в разделе <em>Настр. Изобр</em>).</p>
                   <p>Весь раздел <strong>PIP/PBP</strong>.</p>
                   <p>В <strong>Киберспортивном режиме</strong><span class="en-term font-normal italic"> (All Game Mode)</span> остаются доступными только профили <em>Широкий экран</em> и <em>Режим sPX</em>.</p>
                 </td>
@@ -2877,7 +2927,7 @@
                   Локал. затемн.<em class="font-normal text-slate-500 dark:text-slate-400"> (Localdimming)</em>
                 </td>
                 <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300">
-                  Пункт <strong>DCR</strong> в разделе <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>.
+                  Пункт <strong>DCR</strong> в разделе <strong>Настр. Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>.
                 </td>
               </tr>
               <tr>
@@ -2885,7 +2935,7 @@
                   DCR <em class="font-normal text-slate-500 dark:text-slate-400">(Dynamic Contrast Ratio)</em>
                 </td>
                 <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300">
-                  Ручная регулировка <strong>Яркости</strong> и <strong>Контраста</strong> (в разделе <em>Настр.Изобр</em>), а также <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> (в разделе <em>Game+</em>).
+                  Ручная регулировка <strong>Яркости</strong> и <strong>Контраста</strong> (в разделе <em>Настр. Изобр</em>), а также <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> (в разделе <em>Game+</em>).
                 </td>
               </tr>
               <tr>
@@ -3026,7 +3076,7 @@
               </div>
             </div>
 
-            <!-- Блок 1.3: Чёткость шрифтов и базовый режим HDR -->
+            <!-- Блок 1.3: Чёткость шрифтов и базовый режим без HDR -->
             <div class="rounded-xl bg-slate-50 dark:bg-carbon-850 border border-slate-200/80 dark:border-carbon-800 p-4 space-y-2.5">
               <h3 class="font-bold text-slate-900 dark:text-white">
                 1.3. Чёткость шрифтов и базовый режим без HDR
@@ -3183,7 +3233,7 @@
                   <strong>Раздел 2. Режим изобр.</strong><span class="en-term font-normal italic"> (Picture Mode)</span>: выбрать <strong>Стандартный</strong><span class="en-term font-normal italic"> (Standard Mode)</span> → внутри подтвердить <strong>Пользовательский</strong><span class="en-term font-normal italic"> (Customize)</span> (оставляет открытым полный цветовой охват матрицы для корректной работы функции ACM в Windows 11 и сохраняет ваши правки отдельно от заводских пресетов). Если используете Windows 10 или не включали ACM — выберите <strong>Режим sRGB</strong><span class="en-term font-normal italic"> (sRGB Mode)</span>.
                 </li>
                 <li>
-                  <strong>Раздел 3. Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>:
+                  <strong>Раздел 3. Настр. Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>:
                   <ul class="list-disc pl-5 mt-1 space-y-1">
                     <li>
                       <strong>Яркость</strong><span class="en-term font-normal italic"> (Brightness)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Изменить</code> с заводских 90 на комфортный уровень под освещение в комнате (например для работы в полумраке: значения <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">15–20</code> дают комфортные <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">~100–120 нит</code> без усталости глаз и засветов чёрного).
@@ -3204,7 +3254,7 @@
                       <strong>Гамма</strong><span class="en-term font-normal italic"> (Gamma)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> должно стоять <strong>2.2</strong> (стандарт для ПК, веба и видеомонтажа).
                     </li>
                     <li>
-                      <strong>Цвет. темп.</strong><span class="en-term font-normal italic"> (Color Temperature)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Изменить</code> на <strong>Тёплый</strong><span class="en-term font-normal italic"> (Warm)</span> (ближе всего к эталонной точке белого без увода в синеву) или <strong>Пользовательский 1~3</strong><span class="en-term font-normal italic"> (User 1~3)</span> для точной подстройки по каналам R/G/B.
+                      <strong>Цвет. темп.</strong><span class="en-term font-normal italic"> (Color Temperature)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Изменить</code> на <strong>Тёплый</strong><span class="en-term font-normal italic"> (Warm)</span> (ближе всего к эталонной точке белого без увода в синеву) или <strong>Пользовательский 1, 2, 3</strong><span class="en-term font-normal italic"> (User 1, 2, 3)</span> для точной подстройки по каналам R/G/B.
                     </li>
                     <li>
                       <strong>Напоминание о защите зрения</strong><span class="en-term font-normal italic"> (Eyeshield Remind)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> должно стоять <strong>Выкл</strong>.
@@ -3308,7 +3358,7 @@
               </p>
               <ul class="list-disc pl-5 space-y-1.5">
                 <li>
-                  В разделе <strong>Настр.Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span> проверьте базовые значения: <strong>Гамма</strong><span class="en-term font-normal italic"> (Gamma)</span> = <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">2.2</code> и <strong>Контраст</strong><span class="en-term font-normal italic"> (Contrast)</span> = <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50</code>.
+                  В разделе <strong>Настр. Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span> проверьте базовые значения: <strong>Гамма</strong><span class="en-term font-normal italic"> (Gamma)</span> = <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">2.2</code> и <strong>Контраст</strong><span class="en-term font-normal italic"> (Contrast)</span> = <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50</code>.
                 </li>
                 <li>
                   В разделе <strong>Game+ → Улучш. изображения</strong><span class="en-term font-normal italic"> (Picture Enhancement)</span> отключите программные фильтры (<strong>Усиление цветов</strong>, <strong>Усиление контрастности</strong>, <strong>Сверхразрешение</strong> и др.), чтобы не искажать оттенки и градиенты.
@@ -3323,21 +3373,21 @@
               </h3>
               <ul class="list-disc pl-5 space-y-1.5">
                 <li>
-                  <strong>Цветовая температура</strong> (<strong>Настр.Изобр → Цвет. темп.</strong><span class="en-term font-normal italic"> (Color Temperature)</span>): хорошо настроены все варианты, кроме <strong>Холодный</strong><span class="en-term font-normal italic"> (Cool)</span> — он сильно уводит картинку в синеву и заметно снижает контраст:
+                  <strong>Цветовая температура</strong> (<strong>Настр. Изобр → Цвет. темп.</strong><span class="en-term font-normal italic"> (Color Temperature)</span>): хорошо настроены все варианты, кроме <strong>Холодный</strong><span class="en-term font-normal italic"> (Cool)</span> — он сильно уводит картинку в синеву и заметно снижает контраст:
                   <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
                     <li>
                       <strong class="text-slate-800 dark:text-slate-200">Тёплый</strong><span class="en-term font-normal italic"> (Warm)</span> (по умолчанию) — даёт чистый <em>«белоснежный»</em> белый (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">~8000 K</code>) для повседневной работы.
                     </li>
                     <li>
-                      <strong class="text-slate-800 dark:text-slate-200">Пользовательский 1~3</strong><span class="en-term font-normal italic"> (User 1~3)</span> — три одинаковых слота для ручной настройки RGB (из коробки во всех выставлены нейтральные <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50/50/50</code>, близкие к эталону <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">D65 ~6800 K</code> и дающие чуть выше контраст). Для точного попадания в D65 достаточно в любом из слотов снизить синий канал <strong>B</strong> на 1 пункт (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50/50/49</code>).
+                      <strong class="text-slate-800 dark:text-slate-200">Пользовательский 1, 2, 3</strong><span class="en-term font-normal italic"> (User 1, 2, 3)</span> — три одинаковых слота для ручной настройки RGB (из коробки во всех выставлены нейтральные <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50/50/50</code>, близкие к эталону <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">D65 ~6800 K</code> и дающие чуть выше контраст). Для точного попадания в D65 достаточно в любом из слотов снизить синий канал <strong>B</strong> на 1 пункт (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50/50/49</code>).
                     </li>
                   </ul>
                 </li>
                 <li>
-                  <strong>Яркость</strong> (<strong>Настр.Изобр → Яркость</strong><span class="en-term font-normal italic"> (Brightness)</span>): для работы в помещении начните с <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">20% (~120 нит)</code>, дайте глазам привыкнуть пару минут и при необходимости подстройте под освещение комнаты.
+                  <strong>Яркость</strong> (<strong>Настр. Изобр → Яркость</strong><span class="en-term font-normal italic"> (Brightness)</span>): для работы в помещении начните с <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">20% (~120 нит)</code>, дайте глазам привыкнуть пару минут и при необходимости подстройте под освещение комнаты.
                 </li>
                 <li>
-                  <strong>Режим яркости</strong> (<strong>Настр.Изобр → Режим яркости</strong><span class="en-term font-normal italic"> (Brightness Mode)</span>): для повседневной работы оставьте <strong>Стандартный</strong><span class="en-term font-normal italic"> (Standard)</span>. Режим <strong>Выделение</strong><span class="en-term font-normal italic"> (Highlight)</span> работает только при включённом <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> и поднимает пиковую яркость в SDR на небольших светлых участках до <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">700–800 нит</code> <em>(за счёт работы ограничителя ABL)</em>.
+                  <strong>Режим яркости</strong> (<strong>Настр. Изобр → Режим яркости</strong><span class="en-term font-normal italic"> (Brightness Mode)</span>): для повседневной работы оставьте <strong><span class="ru-term">Стандарт</span><span class="en-term">Normal</span></strong>. Режим <strong><span class="ru-term">Выделение</span><span class="en-term">Highlight</span></strong> работает только при включённом <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> и поднимает пиковую яркость в SDR на небольших светлых участках до <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">700–800 нит</code> <em>(за счёт работы ограничителя ABL)</em>.
                 </li>
               </ul>
             </div>
@@ -3352,7 +3402,7 @@
               </p>
               <ul class="list-disc pl-5 space-y-1.5">
                 <li>
-                  <strong>Вариант А (два настроенных профиля):</strong> например, <strong>Стандартный</strong><span class="en-term font-normal italic"> (Standard Mode)</span> или <strong>Режим RTS/RPG</strong><span class="en-term font-normal italic"> (RTS/RPG Mode)</span> — для графики, текста и браузера с выключенным <strong>Локальным затемнением</strong>, чтобы избежать низкой яркости и постеризации с потерей наиболее светлых тонов на мелких элементах интерфейса или иконках; <strong>Режим FPS</strong><span class="en-term font-normal italic"> (FPS Mode)</span> — для игр с повышенной яркостью и включённым <strong>Локальным затемнением</strong> (<em>Средний</em>, <em>Высокий</em> или <em>Высокий-сглаженный</em> — последний лучше всего подавляет<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">glow-эффект</code>IPS матрицы и засветы). В обоих пресетах предварительно отключите фильтры в <strong>Улучш. изображения</strong><span class="en-term font-normal italic"> (Picture Enhancement)</span>.
+                  <strong>Вариант А (два настроенных профиля):</strong> например, <strong>Стандартный</strong><span class="en-term font-normal italic"> (Standard Mode)</span> или <strong>Режим RTS/RPG</strong><span class="en-term font-normal italic"> (RTS/RPG Mode)</span> — для графики, текста и браузера с выключенным <strong>Локальным затемнением</strong>, чтобы избежать низкой яркости и постеризации с потерей наиболее светлых тонов на мелких элементах интерфейса или иконках; <strong>Режим FPS</strong><span class="en-term font-normal italic"> (FPS Mode)</span> — для игр с повышенной яркостью и включённым <strong>Локальным затемнением</strong> (<em>Средний</em>, <em>Высокий</em> или <em>Высокий-сглаженный</em> — последний лучше всего подавляет засветы и glow-эффект IPS‑матрицы). В обоих пресетах предварительно отключите фильтры в <strong>Улучш. изображения</strong><span class="en-term font-normal italic"> (Picture Enhancement)</span>.
                 </li>
                 <li>
                   <strong>Вариант Б (быстрые кнопки):</strong> назначить на <strong>Настр. кл. 1</strong><span class="en-term font-normal italic"> (Hotkey1 Setting)</span> и <strong>Настр. кл. 2</strong><span class="en-term font-normal italic"> (Hotkey2 Setting)</span> в разделе <strong>Сист. Настройки</strong><span class="en-term font-normal italic"> (System Settings)</span> вызов <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> — для прямого управления Mini-LED подсветкой, и <strong>Режим изобр.</strong><span class="en-term font-normal italic"> (Picture Mode)</span> — для оперативного переключения профилей с заранее настроенными подсветкой и яркостью.
@@ -3373,7 +3423,7 @@
                   <strong>Порты и цвет:</strong> в <strong>Настр.Вв/Выв</strong><span class="en-term font-normal italic"> (I/O Settings)</span> держите <strong>DSC</strong> = <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Вкл</code> (необходимо для передачи 320Гц и 10 бит цвета по DisplayPort 1.4), а <strong>Диапазон вывода</strong><span class="en-term font-normal italic"> (Quantization Range)</span> — <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Авто</code> или <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Полный RGB (0~255)</code>.
                 </li>
                 <li>
-                  <strong>Разгон матрицы</strong> (<strong>Game+ → Улучш. изображения → Overdrive</strong><span class="en-term font-normal italic"> (Picture Enhancement → Dynamic OD)</span>): оптимальный режим по замерам Джуна — <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Уровень 3</code> (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">~5 мс</code> без заметных артефактов); максимальный режим <strong>Максимальный</strong><span class="en-term font-normal italic"> (Top Speed)</span> даёт лёгкие светло-синеватые обратные шлейфы (овершут).
+                  <strong>Разгон матрицы</strong> (<strong>Game+ → Улучш. изображения → Overdrive</strong><span class="en-term font-normal italic"> (Picture Enhancement → Dynamic OD)</span>): оптимальный режим по замерам Джуна — <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Уровень 3</code> (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">~5 мс</code> без заметных артефактов); максимальный режим <strong>Максимальный</strong><span class="en-term font-normal italic"> (Topspeed)</span> даёт лёгкие светло-синеватые обратные шлейфы (овершут).
                 </li>
                 <li>
                   <strong>Разгон до 345Гц</strong> (<strong>Game+ → Улучш. изображения → Разгон</strong><span class="en-term font-normal italic"> (Picture Enhancement → Over Clock)</span>): лучше оставить <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Выкл</code> — визуально разница с 320Гц незаметна, а замеры отклика матрицы на 345Гц формально чуть хуже.
@@ -3495,10 +3545,10 @@
   <!-- Подвал -->
   <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-6 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
     <div>
-      Справочное руководство по использованию OSD меню монитора <strong class="whitespace-nowrap">TITAN ARMY P275MS PLUS+</strong>
+      Справочное руководство по использованию OSD меню монитора <strong class="whitespace-nowrap">Titan Army P275MS PLUS+</strong>
     </div>
     <div>
-      Редакция: <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-titan-100 text-titan-800 dark:bg-titan-950/90 dark:text-titan-400 border border-titan-200 dark:border-titan-800/80">от 16 декабря</span> · 2026
+      Редакция: <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-titan-100 text-titan-800 dark:bg-titan-950/90 dark:text-titan-400 border border-titan-200 dark:border-titan-800/80">от 20 декабря</span> · 2026
     </div>
   </footer>
 
@@ -3566,10 +3616,46 @@
         updateThemeIcon();
       });
 
-      // Переключатель EN-терминов (работает во всех режимах)
+      // Переключатель EN-терминов с фиксацией позиции прокрутки
       toggleEnTerms.addEventListener('change', function () {
+        const headerEl = document.querySelector('header');
+        const offsetTop = headerEl ? headerEl.getBoundingClientRect().bottom : 0;
+        const candidates = document.querySelectorAll('main article, main section, main tbody tr');
+
+        let anchor = null;
+        for (let i = 0; i < candidates.length; i++) {
+          const rect = candidates[i].getBoundingClientRect();
+          if (rect.height > 0 && rect.bottom > offsetTop) {
+            anchor = candidates[i];
+            break;
+          }
+        }
+
+        const prevTop = anchor ? anchor.getBoundingClientRect().top : 0;
+
         bodyEl.classList.toggle('show-en', toggleEnTerms.checked);
+
+        if (anchor) {
+          const diff = anchor.getBoundingClientRect().top - prevTop;
+          if (Math.abs(diff) > 0.5) {
+            const prevBehavior = htmlEl.style.scrollBehavior;
+            htmlEl.style.scrollBehavior = 'auto';
+            window.scrollBy(0, diff);
+            htmlEl.style.scrollBehavior = prevBehavior;
+          }
+        }
       });
+
+      // Управление видимостью отдельного блока скачивания PDF-руководства
+      const userManualBlock = document.getElementById('userManualBlock');
+      const FORCE_HIDE_MANUAL = false; // Ручная блокировка админом (true — скрыть везде, даже на хостинге)
+
+      if (userManualBlock) {
+        const isLocalFile = window.location.protocol === 'file:';
+        if (FORCE_HIDE_MANUAL || userManualBlock.classList.contains('hide') || isLocalFile) {
+          userManualBlock.classList.add('hide');
+        }
+      }
 
       // Скрываемый инфо-баннер (запоминается только на время жизни текущей вкладки через sessionStorage)
       try {
