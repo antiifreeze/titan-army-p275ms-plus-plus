@@ -1878,10 +1878,10 @@
                 <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Цвет прицела</span><span class="en-term">Crosshair Color</span></strong><span class="en-term font-normal italic"> (Цвет прицела)</span>: <span class="osd-subval"><span class="ru-term">Красный / Желтый / Зеленый / Голубой / Синий / Фиолетовый / Белый / Авто (по умолчанию: Авто)</span><span class="en-term">Red / Yellow / Green / Cyan / Blue / Purple / White / Auto (default: Auto)</span></span> — выбор цвета перекрестия (в режиме <strong>Авто</strong><span class="en-term font-normal italic"> (Auto)</span> цвет прицела в реальном времени подстраивается под фон в центре экрана для максимального контраста).
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Секундомер</span><span class="en-term">Stop Watch</span></strong><span class="en-term font-normal italic"> (Секундомер)</span>: <span class="osd-subval">15:00 / 30:00 / 45:00 / 60:00</span> — экранный таймер прямого отсчёта для отслеживания прошедшего времени.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Секундомер</span><span class="en-term">Stop Watch</span></strong><span class="en-term font-normal italic"> (Секундомер)</span>: <span class="osd-subval">15:00 / 30:00 / 45:00 / 60:00</span> — экранный таймер прямого отсчёта для отслеживания прошедшего времени. Положение на экране (для каждого интервала): <span class="osd-subval"><span class="ru-term">Вверху справа / Вверху слева / Внизу справа / Внизу слева</span><span class="en-term">Top Right / Top Left / Bottom Right / Bottom Left</span></span>.
               </li>
               <li>
-                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Игровое время</span><span class="en-term">Game Time</span></strong><span class="en-term font-normal italic"> (Игровое время)</span>: <span class="osd-subval">15:00 / 30:00 / 45:00 / 60:00</span> — экранный таймер обратного отсчёта заданного интервала времени.
+                <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Игровое время</span><span class="en-term">Game Time</span></strong><span class="en-term font-normal italic"> (Игровое время)</span>: <span class="osd-subval">15:00 / 30:00 / 45:00 / 60:00</span> — экранный таймер обратного отсчёта заданного интервала времени. Положение на экране (для каждого интервала): <span class="osd-subval"><span class="ru-term">Вверху справа / Вверху слева / Внизу справа / Внизу слева</span><span class="en-term">Top Right / Top Left / Bottom Right / Bottom Left</span></span>.
               </li>
               <li>
                 <strong class="text-slate-800 dark:text-slate-200"><span class="ru-term">Увеличение «Орлиный глаз»</span><span class="en-term">Magnifier Mode</span></strong> <em>(<strong>Режим лупы</strong>)</em><span class="en-term font-normal italic"> (Увеличение «Орлиный глаз»)</span>: <span class="osd-subval"><span class="ru-term">Выкл / Вкл</span><span class="en-term">Off / On</span></span> — увеличивает центральную область кадра и выводит её в отдельном окне поверх экрана <em>(основное название этого инструмента в меню <strong>T.I.</strong> и в прошивке — <strong>Режим лупы</strong>, а в этом разделе пункт переведён с ошибкой)</em>. <em>Ограничение: недоступно при включённых HDR или Adaptive-Sync.</em>
@@ -2530,8 +2530,8 @@
                 Вр. блок. OSD<span class="en-term"> <span class="text-slate-400 dark:text-slate-500 font-normal mx-1">|</span> OSD Time Out</span>
               </h3>
               <span class="osd-val-badge inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-sm font-semibold bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">
-                <span class="ru-term">5 ... 60 (по умолчанию: 10)</span>
-                <span class="en-term">5 ... 60 (default: 10)</span>
+                <span class="ru-term">5 ... 60 (по умолчанию: 10, шаг: 5)</span>
+                <span class="en-term">5 ... 60 (default: 10, step: 5)</span>
               </span>
             </div>
 
@@ -2908,7 +2908,7 @@
                 <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300 space-y-1">
                   <p>Весь раздел <strong>Режим изображения</strong><span class="en-term font-normal italic"> (Picture Mode)</span>.</p>
                   <p>Все пункты раздела <strong>Настр. Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>, кроме <em>Напоминания о защите зрения</em>.</p>
-                  <p>В разделе <strong>Game+</strong> — <strong>DyDs TECH</strong>, <strong>Усиление цветов</strong>, <strong>Усиление контрастности</strong>, <strong>Баланс тёмных областей</strong>, <strong>Режим ночного видения</strong>, <strong>Режим лупы</strong> и <strong>Визуальный режим «Орлиный глаз»</strong>, а <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> включается принудительно (нельзя выбрать <em>Выкл</em>).</p>
+                  <p>В разделе <strong>Game+</strong> — <strong>DyDs TECH</strong>, <strong>Усиление цветов</strong>, <strong>Усиление контрастности</strong>, <strong>Баланс тёмных областей</strong>, <strong>Режим ночного видения</strong>, <strong>Режим лупы</strong> <em>(в Game+ — Увеличение «Орлиный глаз»)</em> и <strong>Визуальный режим «Орлиный глаз»</strong>, а <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> включается принудительно (нельзя выбрать <em>Выкл</em>).</p>
                   <p>В разделе <strong>Настр.Вв/Выв</strong> — <strong>Диапазон вывода</strong>.</p>
                 </td>
               </tr>
@@ -2917,7 +2917,7 @@
                   Adaptive-Sync
                 </td>
                 <td data-label="Блокируется" class="py-3 text-slate-700 dark:text-slate-300 space-y-1">
-                  <p><strong>Режим лупы</strong>, <strong>Визуальный режим «Орлиный глаз»</strong> и <strong>Формат изобр.</strong> (в разделе <em>Настр. Изобр</em>).</p>
+                  <p><strong>Режим лупы</strong> <em>(в Game+ — Увеличение «Орлиный глаз»)</em>, <strong>Визуальный режим «Орлиный глаз»</strong> и <strong>Формат изобр.</strong> (в разделе <em>Настр. Изобр</em>).</p>
                   <p>Весь раздел <strong>PIP/PBP</strong>.</p>
                   <p>В <strong>Киберспортивном режиме</strong><span class="en-term font-normal italic"> (All Game Mode)</span> остаются доступными только профили <em>Широкий экран</em> и <em>Режим sPX</em>.</p>
                 </td>
@@ -3021,7 +3021,7 @@
                   <strong>Разрешение:</strong> выставляем родное разрешение матрицы (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">2560 × 1440</code>).
                 </li>
                 <li>
-                  <strong>Частота обновления:</strong> максимальные штатные <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">320Гц</code>. <em>Пример для работы:</em> при длительной повседневной работе, браузере или работе с графикой частоту можно снизить до <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">144Гц</code> (это уменьшает нагрев и потребление видеокарты в простое и кратно частоте кадров видео 24/30/60 FPS), а перед запуском игр переключать обратно на <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">320Гц</code>.
+                  <strong>Частота обновления:</strong> максимальные штатные <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">320Гц</code>. Пример для работы: при длительной работе за рабочим столом, в браузере или с графикой частоту можно снизить до <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">144Гц</code> <em>(это снизит нагрузку на видеокарту и кратно 24 FPS для кино)</em>, а перед запуском игр переключать обратно на <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">320Гц</code>. При преимущественно игровом использовании дёргать частоту туда‑сюда не имеет смысла — лучше держать <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">320Гц</code> постоянно.
                 </li>
                 <li>
                   <strong>Глубина цвета рабочего стола:</strong> <strong>Наивысшая (32-бита)</strong>.
@@ -3072,7 +3072,7 @@
                   <line x1="12" y1="9" x2="12" y2="13"/>
                   <line x1="12" y1="17" x2="12.01" y2="17"/>
                 </svg>
-                <span><strong>Важное правило:</strong> при включённом ACM в самом мониторе должен быть выбран базовый режим <strong>Стандартный</strong> (полный охват), а не аппаратная эмуляция <strong>Режим sRGB</strong><span class="en-term font-normal italic"> (sRGB Mode)</span>, иначе цвета урежутся дважды и станут тусклыми. <em>(В Windows 10, где функции ACM нет, для ограничения охвата используется режим монитора — см. вторую вкладку).</em></span>
+                <span><strong>Важное правило:</strong> при включённом <strong>ACM</strong> в самом мониторе в разделе <strong>Режим изобр.</strong><span class="en-term font-normal italic"> (Picture Mode)</span> должен быть выбран базовый режим <strong>Стандартный</strong><span class="en-term font-normal italic"> (Standard Mode)</span>, а не аппаратная эмуляция <strong>Режим sRGB</strong><span class="en-term font-normal italic"> (sRGB Mode)</span>, иначе цвета урежутся дважды и станут тусклыми. В Windows 10, где функции <strong>ACM</strong> нет, для ограничения охвата, наоборот, используются режимы монитора <em>(см. вторую вкладку)</em>.</span>
               </div>
             </div>
 
@@ -3230,7 +3230,7 @@
               </p>
               <ul class="list-disc pl-5 space-y-2">
                 <li>
-                  <strong>Раздел 2. Режим изобр.</strong><span class="en-term font-normal italic"> (Picture Mode)</span>: выбрать <strong>Стандартный</strong><span class="en-term font-normal italic"> (Standard Mode)</span> → внутри подтвердить <strong>Пользовательский</strong><span class="en-term font-normal italic"> (Customize)</span> (оставляет открытым полный цветовой охват матрицы для корректной работы функции ACM в Windows 11 и сохраняет ваши правки отдельно от заводских пресетов). Если используете Windows 10 или не включали ACM — выберите <strong>Режим sRGB</strong><span class="en-term font-normal italic"> (sRGB Mode)</span>.
+                  <strong>Раздел 2. Режим изобр.</strong><span class="en-term font-normal italic"> (Picture Mode)</span>: выбрать <strong>Стандартный</strong><span class="en-term font-normal italic"> (Standard Mode)</span> → внутри подтвердить <strong>Пользовательский</strong><span class="en-term font-normal italic"> (Custom)</span> (оставляет открытым полный цветовой охват матрицы для корректной работы функции ACM в Windows 11 и сохраняет ваши правки отдельно от заводских пресетов). Если используете Windows 10 или не включали ACM — выберите <strong>Режим sRGB</strong><span class="en-term font-normal italic"> (sRGB Mode)</span>.
                 </li>
                 <li>
                   <strong>Раздел 3. Настр. Изобр</strong><span class="en-term font-normal italic"> (Picture Settings)</span>:
@@ -3254,7 +3254,7 @@
                       <strong>Гамма</strong><span class="en-term font-normal italic"> (Gamma)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> должно стоять <strong>2.2</strong> (стандарт для ПК, веба и видеомонтажа).
                     </li>
                     <li>
-                      <strong>Цвет. темп.</strong><span class="en-term font-normal italic"> (Color Temperature)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Изменить</code> на <strong>Тёплый</strong><span class="en-term font-normal italic"> (Warm)</span> (ближе всего к эталонной точке белого без увода в синеву) или <strong>Пользовательский 1, 2, 3</strong><span class="en-term font-normal italic"> (User 1, 2, 3)</span> для точной подстройки по каналам R/G/B.
+                      <strong>Цвет. темп.</strong><span class="en-term font-normal italic"> (Color Temperature)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Изменить</code> на <strong>Теплый</strong><span class="en-term font-normal italic"> (Warm)</span> (ближе всего к эталонной точке белого без увода в синеву) или <strong>Пользователь 1, 2, 3</strong><span class="en-term font-normal italic"> (User 1, 2, 3)</span> для точной подстройки по каналам R/G/B.
                     </li>
                     <li>
                       <strong>Напоминание о защите зрения</strong><span class="en-term font-normal italic"> (Eyeshield Remind)</span>: <code class="osd-val-badge font-mono text-xs px-1.5 py-0.5 rounded bg-titan-50 text-titan-700 border border-titan-200 dark:bg-titan-950/70 dark:text-titan-400 dark:border-titan-800/80">Проверить</code> должно стоять <strong>Выкл</strong>.
@@ -3274,7 +3274,7 @@
               </p>
               <ol class="list-decimal pl-5 space-y-1.5">
                 <li>
-                  Нажмите <kbd class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Win + Alt + B</kbd> в Windows 11, чтобы включить системный HDR (в меню монитора <em>Раздел 4. Game+ → HDR</em> автоматически переключится в <strong>HDR Авто</strong>, а <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> активируется принудительно).
+                  Нажмите <kbd class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">Win + Alt + B</kbd> в Windows 11, чтобы включить системный HDR (в меню монитора <em>Раздел 4. Game+ → HDR</em> автоматически переключится в <strong>Авто</strong>, а <strong>Локал. затемн.</strong><span class="en-term font-normal italic"> (Localdimming)</span> активируется принудительно).
                 </li>
                 <li>
                   Нажмите горячую кнопку <strong>Локал. затемн.</strong> на нижней грани монитора и при необходимости выберите режим <strong>Высокий</strong> или <strong>Высокий-сглаженный</strong> (уровень <em>Выкл</em> в HDR заблокирован) — для максимальной пиковой яркости около 1000 нит лучше подходит <strong>Высокий</strong>.
@@ -3376,10 +3376,10 @@
                   <strong>Цветовая температура</strong> (<strong>Настр. Изобр → Цвет. темп.</strong><span class="en-term font-normal italic"> (Color Temperature)</span>): хорошо настроены все варианты, кроме <strong>Холодный</strong><span class="en-term font-normal italic"> (Cool)</span> — он сильно уводит картинку в синеву и заметно снижает контраст:
                   <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
                     <li>
-                      <strong class="text-slate-800 dark:text-slate-200">Тёплый</strong><span class="en-term font-normal italic"> (Warm)</span> (по умолчанию) — даёт чистый <em>«белоснежный»</em> белый (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">~8000 K</code>) для повседневной работы.
+                      <strong class="text-slate-800 dark:text-slate-200">Теплый</strong><span class="en-term font-normal italic"> (Warm)</span> (по умолчанию) — даёт чистый <em>«белоснежный»</em> белый (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">~8000 K</code>) для повседневной работы.
                     </li>
                     <li>
-                      <strong class="text-slate-800 dark:text-slate-200">Пользовательский 1, 2, 3</strong><span class="en-term font-normal italic"> (User 1, 2, 3)</span> — три одинаковых слота для ручной настройки RGB (из коробки во всех выставлены нейтральные <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50/50/50</code>, близкие к эталону <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">D65 ~6800 K</code> и дающие чуть выше контраст). Для точного попадания в D65 достаточно в любом из слотов снизить синий канал <strong>B</strong> на 1 пункт (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50/50/49</code>).
+                      <strong class="text-slate-800 dark:text-slate-200">Пользователь 1, 2, 3</strong><span class="en-term font-normal italic"> (User 1, 2, 3)</span> — три одинаковых слота для ручной настройки RGB (из коробки во всех выставлены нейтральные <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50/50/50</code>, близкие к эталону <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">D65 ~6800 K</code> и дающие чуть выше контраст). Для точного попадания в D65 достаточно в любом из слотов снизить синий канал <strong>B</strong> на 1 пункт (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-carbon-900">50/50/49</code>).
                     </li>
                   </ul>
                 </li>
